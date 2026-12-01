@@ -22,6 +22,12 @@ import { site } from '~/data/site'
         <p class="text-sm font-bold uppercase tracking-wide text-agenva-blue">
           {{ site.pricing.planName }}
         </p>
+        <p
+          class="mt-3 inline-block rounded-full bg-agenva-blue px-4 py-1.5 text-xs font-bold text-white sm:text-sm"
+          aria-label="Preço promocional de lançamento"
+        >
+          {{ site.pricing.badge }}
+        </p>
         <p class="mt-3 text-4xl font-extrabold text-agenva-navy md:text-5xl">
           {{ site.pricing.price }}
           <span class="text-lg font-semibold text-agenva-navy/60">{{ site.pricing.period }}</span>

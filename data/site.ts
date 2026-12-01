@@ -34,8 +34,8 @@ export const site = {
       'AGENVA é multi-segmento: organize os atendimentos do seu negócio em um só lugar — agenda, clientes, WhatsApp, Google Calendar e cobrança mensal simples. Da barbearia à veterinária, da clínica ao pet shop.',
     primaryCta: 'Baixar o app',
     secondaryCta: 'Falar no WhatsApp',
-    // Prova curta congelada (preço confirmado no código feat/billing-asaas — G-S2 só bloqueia variações)
-    proof: 'Teste grátis por 15 dias. Depois, R$ 29,90/mês.',
+    // Prova curta (ADR-S05): preço promocional de lançamento por tempo limitado — sem trial público.
+    proof: 'R$ 29,90/mês — preço promocional de lançamento, por tempo limitado.',
   },
 
   steps: [
@@ -142,12 +142,14 @@ export const site = {
 
   pricing: {
     // Plano único confirmado: ASAAS_PLAN_VALUE=2990, ciclo MONTHLY (feat/billing-asaas).
-    // G-S2 bloqueia apenas VARIAÇÕES comerciais — não bloqueia publicar o preço confirmado (PLAN passo 5).
+    // ADR-S05: R$ 29,90 é preço promocional de lançamento (por tempo limitado) — nunca vitalício.
     heading: 'Preço simples',
     price: 'R$ 29,90',
     period: '/mês',
     planName: 'Plano mensal',
-    note: 'Um único plano mensal, sem surpresa. Teste grátis por 15 dias. Cancele quando quiser.',
+    // ADR-S05: badge de urgência sem data inventada (framing, não countdown).
+    badge: 'Preço de lançamento — por tempo limitado',
+    note: 'Um único plano mensal, sem surpresa. Cancele quando quiser.',
   },
 
   faq: [
@@ -164,7 +166,7 @@ export const site = {
     {
       question: 'Preciso pagar para usar?',
       answer:
-        'O app oferece período de teste gratuito. Depois, é necessária uma assinatura ativa para continuar criando e editando agendamentos. Os planos serão publicados nesta página em breve.',
+        'Sim. Para criar e editar agendamentos é necessária uma assinatura ativa — R$ 29,90/mês no preço promocional de lançamento (por tempo limitado). Você pode cancelar quando quiser; seus dados permanecem acessíveis em modo somente leitura.',
     },
     {
       question: 'Posso cancelar quando quiser?',
@@ -196,7 +198,7 @@ export const site = {
   },
 
   legal: {
-    lastUpdated: '09/09/2026',
+    lastUpdated: '01/12/2026',
     privacyPath: '/privacidade',
     termsPath: '/termos',
   },
