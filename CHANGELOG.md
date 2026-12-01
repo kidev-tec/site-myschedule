@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0] — 2026-12-01 (feat/pricing-promo, PR #8)
+
+### Fim do trial público + preço promocional de lançamento (ADR-S05, SPEC v1.0.0)
+- Removida toda promessa pública de trial (15 dias): hero, pricing, FAQ, CTA final e termos §7 (dados permanecem em somente leitura ao cancelar).
+- R$ 29,90/mês marcado como **preço promocional de lançamento, por tempo limitado** — sem data de expiração inventada (R3) e sem checkout no site (G-S2 mantido).
+- Novo campo tipado `pricing.badge` (pill em `PricingSection.vue`) com tokens existentes, texto visível + aria-label, legível a 360px.
+- JSON-LD `FAQPage` propagada com a nova copy; `MobileApplication.offers` {29.90, BRL} intacto; meta/OG sem trial.
+- `legal.lastUpdated` → 01/12/2026 (data da PR; refazer bump + expects AC2 se merge ocorrer em outra data).
+- Testes: gates G-T1..G-T6 em `static-output.spec.ts` (TDD RED→GREEN, commits 1458bc0 → 73c3c2d); 42 passed | 3 skipped + e2e 6/6.
+
 ## [0.2.0] — 2026-11-26 (feat/admin-embedded, PR #2)
 
 ### Admin embutido (SPEC-admin-v1.1.0)

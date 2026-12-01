@@ -63,7 +63,7 @@ describe('AC2 — páginas LGPD', () => {
   it('privacidade contém título, data e texto LGPD migrado literalmente', () => {
     const html = readOut('privacidade/index.html')
     expect(html).toContain('Política de Privacidade')
-    expect(html).toContain('09/09/2026')
+    expect(html).toContain('01/12/2026')
     expect(html).toContain('LGPD (Lei 13.709/2018)')
     // R3: reuso literal — a inconsistência "Google Cloud (Supabase)" é intencional
     expect(html).toContain('Google Cloud (Supabase)')
@@ -73,7 +73,7 @@ describe('AC2 — páginas LGPD', () => {
   it('termos contém título, data e seções migradas', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('09/09/2026')
+    expect(html).toContain('01/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
   })
@@ -107,6 +107,69 @@ describe('AC4 — SEO estático', () => {
     ]) {
       expect(html, `faltou ${tag}`).toContain(tag)
     }
+  })
+})
+
+describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SPEC v1.0.0)', () => {
+  const pages = ['index.html', 'termos/index.html', 'privacidade/index.html']
+
+  it('G-T1 zero trial público nos 3 HTMLs (R1)', () => {
+    for (const p of pages) {
+      const html = readOut(p)
+      expect(html.match(/15 dias|teste gr[áa]tis|gr[áa]tis|per[íi]odo de teste|trial/i), `trial em ${p}`).toBeNull()
+    }
+  })
+
+  it('G-T2 promo presente: preço promocional de lançamento nas superfícies hero/pricing/FAQ', () => {
+    const html = readOut('index.html')
+    expect(html).toContain('R$ 29,90')
+    expect(html).toContain('/mês')
+    expect(html).toContain('preço promocional de lançamento')
+    expect(html).toContain('Preço de lançamento — por tempo limitado')
+    expect(html).toContain('por tempo limitado')
+    expect(html).toContain('Cancele quando quiser')
+  })
+
+  it('G-T3 nunca vitalício nem urgência inventada (R3/R4)', () => {
+    const html = readOut('index.html')
+    expect(html.match(/vital[íi]cio|para sempre|definitivo|garantido|[úu]ltimas vagas|v[áa]lido at[ée]/i)).toBeNull()
+  })
+
+  it('G-T4 G-S2 mantido: sem desconto / a partir de / checkout', () => {
+    const html = readOut('index.html')
+    expect(html.match(/a partir de|desconto|checkout/i)).toBeNull()
+  })
+
+  it('G-T5 JSON-LD: FAQPage sem trial; MobileApplication offers 29.90 BRL', () => {
+    const html = readOut('index.html')
+    const faqLd = html.slice(html.indexOf('"@type":"FAQPage"'))
+    expect(faqLd.match(/15 dias|teste gr[áa]tis|per[íi]odo de teste|trial/i)).toBeNull()
+    expect(html).toContain('"@type":"MobileApplication"')
+    expect(html).toContain('"price":"29.90"')
+    expect(html).toContain('"priceCurrency":"BRL"')
+  })
+
+  it('G-T6 meta/OG textuais intactos e sem trial (RF-T7, R1)', () => {
+    const html = readOut('index.html')
+    const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
+    const ogDesc = html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? ''
+    expect(desc).toContain('Gerencie sua agenda de atendimentos')
+    expect(ogDesc).toBe(desc)
+    for (const t of [desc, ogDesc]) {
+      expect(t.match(/15 dias|teste gr[áa]tis|gr[áa]tis|per[íi]odo de teste|trial/i)).toBeNull()
+    }
+  })
+
+  it('G-T2b CTA final sem trial: "Quero começar agora"', () => {
+    const html = readOut('index.html')
+    expect(html).toContain('Quero começar agora')
+    expect(html).not.toContain('Quero participar do teste')
+  })
+
+  it('G-T5b termos §7 sem trial: assinatura exigida desde o início', () => {
+    const html = readOut('termos/index.html')
+    expect(html).toContain('assinatura ativa desde o início')
+    expect(html).toContain('somente leitura')
   })
 })
 

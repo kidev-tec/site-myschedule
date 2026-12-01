@@ -42,8 +42,8 @@ manutenções. Não garantimos que o serviço seja ininterrupto.
 
 ## 7. Assinatura e cancelamento
 
-O app oferece período de teste gratuito. Após o período, é necessária
-uma assinatura ativa para continuar criando e editando agendamentos.
+O AGENVA é um serviço pago por assinatura. Para criar e editar
+agendamentos é necessária uma assinatura ativa desde o início.
 Você pode cancelar quando quiser — os dados permanecem legíveis
 (somente leitura).
 

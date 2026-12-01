@@ -38,7 +38,7 @@ const hasTestFlight = computed(() => site.downloads.testflightUrl.startsWith('ht
           rel="noopener"
           class="inline-block w-full rounded-xl bg-agenva-blue px-8 py-4 text-lg font-bold text-white hover:bg-agenva-sky sm:w-auto"
         >
-          Quero participar do teste
+          Quero começar agora
         </a>
         <span
           class="inline-block w-full rounded-xl border border-white/40 px-8 py-4 text-center text-base font-semibold text-white/70 sm:w-auto"
