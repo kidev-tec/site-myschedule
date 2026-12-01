@@ -63,7 +63,7 @@ describe('AC2 — páginas LGPD', () => {
   it('privacidade contém título, data e texto LGPD migrado literalmente', () => {
     const html = readOut('privacidade/index.html')
     expect(html).toContain('Política de Privacidade')
-    expect(html).toContain('09/09/2026')
+    expect(html).toContain('01/12/2026')
     expect(html).toContain('LGPD (Lei 13.709/2018)')
     // R3: reuso literal — a inconsistência "Google Cloud (Supabase)" é intencional
     expect(html).toContain('Google Cloud (Supabase)')
@@ -73,7 +73,7 @@ describe('AC2 — páginas LGPD', () => {
   it('termos contém título, data e seções migradas', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('09/09/2026')
+    expect(html).toContain('01/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
   })

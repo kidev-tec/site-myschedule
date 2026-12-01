@@ -196,7 +196,7 @@ export const site = {
   },
 
   legal: {
-    lastUpdated: '09/09/2026',
+    lastUpdated: '01/12/2026',
     privacyPath: '/privacidade',
     termsPath: '/termos',
   },
