@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1] — 2026-12-01 (feat/termos-recebimento-online, PR #10)
+
+### Termos e privacidade: recebimento online (Asaas)
+- Termos de Uso §8 "Recebimento online (Asaas)": conta própria do profissional no Asaas (criada pelo Agenva ou conectada por chave de API nomeada "Agenva", desconectável a qualquer momento), papel do Agenva como intermediador técnico, taxas e responsabilidades.
+- Política de Privacidade: dados compartilhados com o Asaas para criar/conectar a conta e gerar cobranças; chave de API guardada criptografada.
+- Somente conteúdo legal; `legal.lastUpdated` mantido em 01/12/2026.
+
 ## [0.3.0] — 2026-12-01 (feat/pricing-promo, PR #8)
 
 ### Fim do trial público + preço promocional de lançamento (ADR-S05, SPEC v1.0.0)
