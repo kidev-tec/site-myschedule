@@ -27,6 +27,18 @@ describe.skipIf(!existsSync(OUT))("admin embedded — SSG seguro", () => {
     expect(html).toMatch(/noindex/);
   });
 
+  it("todos os shells admin têm meta noindex", () => {
+    const shells = ["login", "", "audit"].map((s) =>
+      readFileSync(join(OUT, "admin", s, "index.html"), "utf-8"),
+    );
+    for (const html of shells) expect(html).toMatch(/noindex/);
+  });
+
+  it("robots.txt bloqueia /admin/ (Disallow)", () => {
+    const robots = readFileSync(join(OUT, "robots.txt"), "utf-8");
+    expect(robots).toContain("Disallow: /admin/");
+  });
+
   it("sitemap não lista /admin", () => {
     const sitemap = readFileSync(join(OUT, "sitemap.xml"), "utf-8");
     expect(sitemap).not.toMatch(/\/admin/);

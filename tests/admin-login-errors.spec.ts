@@ -68,4 +68,12 @@ describe("login: mensagens de erro por causa", () => {
     await s.login("admin@teste.com", "x");
     expect(s.error).toContain("Muitas tentativas");
   });
+
+  it("domínio não autorizado → mensagem específica (nunca 'Falha de conexão')", async () => {
+    loginErrors.code = "auth/unauthorized-domain";
+    const s = useAuthStore();
+    await s.login("admin@teste.com", "x");
+    expect(s.error).toContain("Domínio não autorizado");
+    expect(s.error).not.toContain("Falha de conexão");
+  });
 });
