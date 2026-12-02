@@ -33,18 +33,11 @@ async function sair() {
     aria-label="Menu do painel"
   >
     <div class="brand">
-      <svg
+      <img
         class="logo"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
+        src="/agenva_logo.png"
+        alt="AGENVA"
       >
-        <path d="M20 6 9 17l-5-5" />
-      </svg>
       <span class="name">AGENVA</span>
     </div>
     <ul>
@@ -153,11 +146,7 @@ async function sair() {
 .logo {
   width: 26px;
   height: 26px;
-  padding: 5px;
-  box-sizing: border-box;
   border-radius: 8px;
-  background: #136fd0;
-  color: #fff;
   flex-shrink: 0;
 }
 ul { list-style: none; padding: .5rem .6rem; margin: 0; flex: 1; }
