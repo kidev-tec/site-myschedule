@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT = join(import.meta.dirname, "../../.output/public");
+const OUT = join(import.meta.dirname, "../.output/public");
 
 describe.skipIf(!existsSync(OUT))("admin embedded — SSG seguro", () => {
   const adminDir = join(OUT, "admin");
@@ -25,6 +25,18 @@ describe.skipIf(!existsSync(OUT))("admin embedded — SSG seguro", () => {
   it("login tem meta noindex", () => {
     const html = readFileSync(join(OUT, "admin/login/index.html"), "utf-8");
     expect(html).toMatch(/noindex/);
+  });
+
+  it("todos os shells admin têm meta noindex", () => {
+    const shells = ["login", "", "audit"].map((s) =>
+      readFileSync(join(OUT, "admin", s, "index.html"), "utf-8"),
+    );
+    for (const html of shells) expect(html).toMatch(/noindex/);
+  });
+
+  it("robots.txt bloqueia /admin/ (Disallow)", () => {
+    const robots = readFileSync(join(OUT, "robots.txt"), "utf-8");
+    expect(robots).toContain("Disallow: /admin/");
   });
 
   it("sitemap não lista /admin", () => {
