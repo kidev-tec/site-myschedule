@@ -1,6 +1,6 @@
 **Política de Privacidade — AGENVA**
 
-*Última atualização: 09/09/2026*
+*Última atualização: 01/12/2026*
 
 Esta política explica quais dados o AGENVA coleta, por que, e
 quais são os seus direitos pela **LGPD (Lei 13.709/2018)**.
@@ -19,6 +19,15 @@ quais são os seus direitos pela **LGPD (Lei 13.709/2018)**.
 **Sobre os agendamentos:**
 - Serviço, data, hora, status e origem (app ou link público)
 
+**Recebimento online (opcional):**
+- Para criar sua conta Asaas: CPF/CNPJ, data de nascimento ou tipo de
+  empresa, celular, e-mail, faturamento mensal e endereço — enviados
+  **apenas ao Asaas**; o AGENVA não guarda o faturamento informado;
+- Para conectar sua conta Asaas: a chave de API "Agenva", guardada
+  **criptografada**;
+- Das cobranças por link: valor, vencimento, situação e o CPF do seu
+  cliente (exigido pelo Asaas para emitir a cobrança).
+
 ## 2. Por que coletamos (bases legais)
 
 - **Execução de contrato**: os dados são necessários para o
@@ -32,6 +41,9 @@ Não usamos seus dados nem os dados dos seus clientes para publicidade.
 Seus dados **não são vendidos nem compartilhados** com terceiros, exceto:
 - Firebase/Google Cloud (infraestrutura: autenticação e banco de dados,
   protegidos por contrato de processamento de dados do Google);
+- **Asaas**, somente se você ativar o recebimento online: dados do seu
+  cadastro no Asaas e, nas cobranças, nome e CPF do seu cliente, valor e
+  vencimento — o necessário para emitir e acompanhar a cobrança;
 - quando exigido por lei ou ordem judicial.
 
 ## 4. Onde os dados ficam
