@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT = join(import.meta.dirname, "../../.output/public");
+const OUT = join(import.meta.dirname, "../.output/public");
 
 describe.skipIf(!existsSync(OUT))("admin embedded — SSG seguro", () => {
   const adminDir = join(OUT, "admin");
