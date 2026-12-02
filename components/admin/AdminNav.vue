@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
  * AdminNav — menu lateral do painel (SPEC-admin-mvp2 RF-05/RF-06).
+ * Ícones: SVG inline (paths estilo Lucide, stroke 1.75) — sem dep de lib.
  * Some no /admin/login; logout direto (sem confirmação, painel interno).
  */
 import { computed } from "vue";
@@ -12,11 +13,11 @@ const auth = useAuthStore();
 const show = computed(() => route.path !== "/admin/login");
 
 const items = [
-  { to: "/admin", label: "Estabelecimentos", icon: "🏬" },
-  { to: "/admin/users", label: "Usuários", icon: "👤" },
-  { to: "/admin/subscribers", label: "Assinantes", icon: "💳" },
-  { to: "/admin/profissionais", label: "Profissionais", icon: "🤝" },
-  { to: "/admin/audit", label: "Auditoria", icon: "🧾" },
+  { to: "/admin", label: "Estabelecimentos", name: "store" },
+  { to: "/admin/users", label: "Usuários", name: "users" },
+  { to: "/admin/subscribers", label: "Assinantes", name: "card" },
+  { to: "/admin/profissionais", label: "Profissionais", name: "link" },
+  { to: "/admin/audit", label: "Auditoria", name: "doc" },
 ];
 
 async function sair() {
@@ -32,7 +33,18 @@ async function sair() {
     aria-label="Menu do painel"
   >
     <div class="brand">
-      <span class="check">✓</span>
+      <svg
+        class="logo"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
       <span class="name">AGENVA</span>
     </div>
     <ul>
@@ -45,7 +57,42 @@ async function sair() {
           class="link"
           :class="{ active: route.path === i.to }"
         >
-          <span class="icon">{{ i.icon }}</span>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <template v-if="i.name === 'store'">
+              <path d="M3 9h1v10h16V9h1" />
+              <path d="M3 9 5.5 4h13L21 9" />
+              <path d="M9 19v-6h6v6" />
+            </template>
+            <template v-else-if="i.name === 'users'">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </template>
+            <template v-else-if="i.name === 'card'">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path d="M2 10h20" />
+            </template>
+            <template v-else-if="i.name === 'link'">
+              <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+              <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+            </template>
+            <template v-else>
+              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+              <path d="M14 2v5h6" />
+              <path d="M8 13h8" />
+              <path d="M8 17h5" />
+            </template>
+          </svg>
           <span>{{ i.label }}</span>
         </NuxtLink>
       </li>
@@ -61,7 +108,21 @@ async function sair() {
         title="Encerrar sessão"
         @click="sair"
       >
-        <span class="icon">⎋</span> Sair
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <path d="m16 17 5-5-5-5" />
+          <path d="M21 12H9" />
+        </svg>
+        <span>Sair</span>
       </button>
     </div>
   </nav>
@@ -89,16 +150,15 @@ async function sair() {
   letter-spacing: .04em;
   border-bottom: 1px solid rgba(255,255,255,.12);
 }
-.check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.logo {
   width: 26px;
   height: 26px;
+  padding: 5px;
+  box-sizing: border-box;
   border-radius: 8px;
   background: #136fd0;
   color: #fff;
-  font-size: .9rem;
+  flex-shrink: 0;
 }
 ul { list-style: none; padding: .5rem .6rem; margin: 0; flex: 1; }
 .link {
@@ -115,7 +175,7 @@ ul { list-style: none; padding: .5rem .6rem; margin: 0; flex: 1; }
 }
 .link:hover { background: rgba(19,111,208,.25); color: #fff; }
 .link.active { background: #136fd0; color: #fff; }
-.icon { width: 1.2rem; text-align: center; }
+.icon { width: 17px; height: 17px; flex-shrink: 0; }
 .foot {
   padding: .8rem 1rem 1.1rem;
   border-top: 1px solid rgba(255,255,255,.12);
