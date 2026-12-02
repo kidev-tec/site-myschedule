@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] — 2026-12-02 (feat/admin-wiring, PR #11)
+
+### Admin wiring: env Firebase + ícones checkline + noindex/robots (SPEC-admin-wiring v1.0.0)
+- `.env.example` (novo): documenta `NUXT_PUBLIC_FIREBASE_{API_KEY,AUTH_DOMAIN,PROJECT_ID}` (chaves de cliente — não segredos; só as 3 exigidas por `isFirebaseConfigured()`), `NUXT_PUBLIC_API_BASE_URL` e `NUXT_PUBLIC_ADMIN_EMAILS`. Valores reais ficam no ambiente do build de deploy (baked no SSG), nunca no repo (RF-W6/ADR-W1: reusar `minha-agenda-6665a`).
+- Login: checkline com SVG inline (path Feather check, padrão `FeaturesSection.vue`) no lugar do CSS `li::before` — zero dependências (ADR-W2).
+- `robots.txt`: + `Disallow: /admin/` (3ª camada de noindex — ADR-W3; meta e sitemap já cobriam).
+- `stores/auth.ts`: `auth/unauthorized-domain` → "Domínio não autorizado para login. Adicione agenva.app.br aos domínios autorizados no Firebase Console." — antes caía em "Falha de conexão" enganosa (RF-W5).
+- Gates G-W1 (robots pós-generate), G-W2 (noindex ×3 shells) e G-W3 (erro de domínio) em `tests/admin-embedded.spec.ts` + `tests/admin-login-errors.spec.ts` — TDD (b63f34c → 5099d4a; fix de path do gate em 2b1abd6).
+- Testes: 48 passed | 0 skipped + e2e 6/6.
+
 ## [0.3.1] — 2026-12-01 (feat/termos-recebimento-online, PR #10)
 
 ### Termos e privacidade: recebimento online (Asaas)
