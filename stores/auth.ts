@@ -102,6 +102,9 @@ export const useAuthStore = defineStore("auth", {
           this.error = "E-mail ou senha inválidos.";
         } else if (code === "auth/too-many-requests") {
           this.error = "Muitas tentativas. Aguarde alguns minutos.";
+        } else if (code === "auth/unauthorized-domain") {
+          this.error =
+            "Domínio não autorizado para login. Adicione agenva.app.br aos domínios autorizados no Firebase Console.";
         } else if (code === "auth/network-request-failed" || code === "auth/internal-error") {
           this.error = "Falha de conexão. Verifique a internet e tente novamente.";
         } else {
