@@ -11,6 +11,7 @@ useHead({
 const auth = useAuthStore();
 const email = ref("");
 const password = ref("");
+const showPassword = ref(false);
 
 async function submit() {
   const ok = await auth.login(email.value, password.value);
@@ -54,14 +55,25 @@ async function submit() {
           placeholder="voce@agenva"
         >
         <label for="pass">Senha</label>
-        <input
-          id="pass"
-          v-model="password"
-          type="password"
-          required
-          autocomplete="current-password"
-          placeholder="••••••••"
-        >
+        <div class="pass-wrap">
+          <input
+            id="pass"
+            v-model="password"
+            :type="showPassword ? 'text' : 'password'"
+            required
+            autocomplete="current-password"
+            placeholder="••••••••"
+          >
+          <button
+            type="button"
+            class="pass-toggle"
+            :aria-label="showPassword ? 'Esconder senha' : 'Mostrar senha'"
+            :aria-pressed="showPassword"
+            @click="showPassword = !showPassword"
+          >
+            {{ showPassword ? "🙈" : "👁" }}
+          </button>
+        </div>
         <p
           v-if="auth.error"
           class="error"
@@ -220,6 +232,22 @@ input:focus {
   border-color: var(--blue);
   border-width: 2px;
   background: #fff;
+}
+.pass-wrap {
+  position: relative;
+}
+.pass-toggle {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 1;
 }
 button {
   width: 100%;
