@@ -10,6 +10,13 @@
 - Gates G-W1 (robots pós-generate), G-W2 (noindex ×3 shells) e G-W3 (erro de domínio) em `tests/admin-embedded.spec.ts` + `tests/admin-login-errors.spec.ts` — TDD (b63f34c → 5099d4a; fix de path do gate em 2b1abd6).
 - Testes: 48 passed | 0 skipped + e2e 6/6.
 
+## [0.3.1] — 2026-12-01 (feat/termos-recebimento-online, PR #10)
+
+### Termos e privacidade: recebimento online (Asaas)
+- Termos de Uso §8 "Recebimento online (Asaas)": conta própria do profissional no Asaas (criada pelo Agenva ou conectada por chave de API nomeada "Agenva", desconectável a qualquer momento); o dinheiro cai direto na conta Asaas do profissional — o AGENVA não recebe nem movimenta os valores.
+- Política de Privacidade: dados enviados ao Asaas só se o recebimento online for ativado (cadastro da conta e cobranças com nome/CPF do cliente); chave de API guardada criptografada.
+- Somente conteúdo legal; `legal.lastUpdated` mantido em 01/12/2026.
+
 ## [0.3.0] — 2026-12-01 (feat/pricing-promo, PR #8)
 
 ### Fim do trial público + preço promocional de lançamento (ADR-S05, SPEC v1.0.0)
