@@ -55,3 +55,58 @@ export type AuditPage = {
   page_size: number;
   total: number;
 };
+
+// SPEC-admin-mvp2 (RF-01/02/04)
+
+export type UserListItem = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  business_name: string;
+  created_at: string;
+};
+
+export type UsersPage = {
+  items: UserListItem[];
+  page: number;
+  page_size: number;
+  total: number;
+};
+
+export type SubscriberListItem = {
+  id: string;
+  business_id: string;
+  business_name: string;
+  owner_email: string | null;
+  platform: string;
+  external_id: string;
+  status: string;
+  expires_at: string | null;
+};
+
+export type SubscribersPage = {
+  items: SubscriberListItem[];
+  page: number;
+  page_size: number;
+  total: number;
+};
+
+export type ProfessionalLinkItem = {
+  id: string;
+  business_id: string;
+  business_name: string;
+  professional_user_id: string;
+  professional_name: string;
+  professional_email: string;
+  status: string;
+  requested_by: string;
+  created_at: string;
+};
+
+export type ProfessionalLinksPage = {
+  items: ProfessionalLinkItem[];
+  page: number;
+  page_size: number;
+  total: number;
+};
