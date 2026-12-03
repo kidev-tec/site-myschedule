@@ -2,48 +2,31 @@
 import { ref } from "vue";
 import { useAuthStore } from "~/stores/auth";
 
-definePageMeta({ ssr: false, layout: "admin" });
-useHead({
-  title: "Entrar — Painel AGENVA",
-  meta: [{ name: "robots", content: "noindex" }],
-});
-
 const auth = useAuthStore();
 const email = ref("");
 const password = ref("");
+const showPass = ref(false);
 
 async function submit() {
   const ok = await auth.login(email.value, password.value);
   if (ok) navigateTo("/admin");
 }
+
 </script>
 
 <template>
   <div class="screen">
     <aside class="brand">
       <div class="logo">
-        <img
-          src="/agenva_logo.png"
-          alt="AGENVA"
-        >
+        <img src="/agenva_logo.png" alt="AGENVA">
       </div>
       <h1>Painel AGENVA</h1>
       <p>Agenda e clientes na palma da mão — gerencie tenants, assinaturas e auditoria da plataforma.</p>
-      <ul class="checkline">
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tenants e assinaturas Asaas</li>
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Auditoria append-only</li>
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Suspensão com transparência</li>
-      </ul>
     </aside>
     <main class="form-side">
-      <form
-        class="card"
-        @submit.prevent="submit"
-      >
+      <form class="card" @submit.prevent="submit">
         <h2>Entrar</h2>
-        <p class="sub">
-          Acesso restrito à equipe AGENVA.
-        </p>
+        <p class="sub">Acesso restrito à equipe AGENVA.</p>
         <label for="email">E-mail</label>
         <input
           id="email"
@@ -57,27 +40,25 @@ async function submit() {
         <input
           id="pass"
           v-model="password"
-          type="password"
+          :type="showPass ? 'text' : 'password'"
           required
           autocomplete="current-password"
           placeholder="••••••••"
         >
-        <p
-          v-if="auth.error"
-          class="error"
-          role="alert"
-        >
-          {{ auth.error }}
-        </p>
-        <button
-          type="submit"
-          :disabled="auth.loading"
-        >
+        <button type="submit" :disabled="auth.loading">
           {{ auth.loading ? "Entrando…" : "Entrar" }}
         </button>
-        <p class="hint">
-          Acesso concedido apenas a contas autorizadas.
+        <button
+          type="button"
+          class="toggle-btn"
+          @click="showPass = !showPass"
+        >
+          {{ showPass ? "Esconder senha" : "Mostrar senha" }}
+        </button>
+        <p v-if="auth.error" class="error" role="alert">
+          {{ auth.error }}
         </p>
+        <p class="hint">Acesso concedido apenas a contas autorizadas.</p>
       </form>
     </main>
   </div>
@@ -98,7 +79,6 @@ async function submit() {
   src: url("/fonts/Poppins-SemiBold.ttf");
   font-weight: 600;
 }
-
 .screen {
   --blue: #1e96e8;
   --navy: #16325c;
@@ -109,79 +89,12 @@ async function submit() {
   font-family: "Poppins", system-ui, sans-serif;
   color: var(--navy);
 }
-
-/* Painel esquerdo — marca */
-.brand {
-  flex: 1.1;
-  background: linear-gradient(160deg, var(--blue) 0%, var(--navy) 100%);
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 64px;
-  position: relative;
-  overflow: hidden;
-}
-.brand::after {
-  content: "";
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
-  right: -160px;
-  bottom: -160px;
-}
-.brand .logo {
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  margin-bottom: 28px;
-}
-.brand .logo img {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
-}
-.brand h1 {
-  font-family: "Marcellus", serif;
-  font-size: 44px;
-  font-weight: 400;
-  margin-bottom: 14px;
-}
-.brand p {
-  max-width: 42ch;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 15px;
-}
-.checkline {
-  margin-top: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  list-style: none;
-}
-.checkline li {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 14px;
-}
-.checkline .check {
-  color: var(--sky);
-  flex: none;
-}
-
-/* Formulário */
 .form-side {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px;
+  padding: 48px 20px;
   background: var(--surface);
 }
 .card {
@@ -215,6 +128,7 @@ input {
   color: var(--navy);
   outline: none;
   transition: border 0.15s;
+  box-sizing: border-box;
 }
 input:focus {
   border-color: var(--blue);
@@ -238,16 +152,35 @@ button {
 button:hover:not(:disabled) {
   background: #1573b5;
 }
-.hint {
-  margin-top: 22px;
-  font-size: 12.5px;
-  color: #8b98ad;
-  text-align: center;
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+.toggle-btn {
+  margin-top: 12px;
+  width: auto;
+  padding: 6px 14px;
+  font-size: 13px;
+  border: 1px solid rgba(30, 150, 232, 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--navy);
+  text-transform: none;
+}
+.toggle-btn:hover:not(:disabled) {
+  background: rgba(30, 150, 232, 0.08);
+  border-color: var(--blue);
 }
 .error {
   font-size: 13px;
   color: #c62828;
   margin-top: 14px;
+}
+.hint {
+  margin-top: 22px;
+  font-size: 12.5px;
+  color: #8b98ad;
+  text-align: center;
 }
 
 @media (max-width: 860px) {
