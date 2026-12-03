@@ -110,3 +110,34 @@ export type ProfessionalLinksPage = {
   page_size: number;
   total: number;
 };
+
+// SPEC-tickets-mvp (AC-6 front) — chamados
+
+export type AdminTicket = {
+  id: string;
+  protocol: string;
+  subject: string;
+  status: string;
+  business_id: string;
+  business_name?: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type TicketMessage = {
+  id: string;
+  author_role: "subscriber" | "staff";
+  body: string;
+  created_at: string;
+};
+
+export type TicketDetail = AdminTicket & {
+  thread: TicketMessage[];
+};
+
+export type TicketsPage = {
+  items: AdminTicket[];
+  page: number;
+  page_size: number;
+  total: number;
+};

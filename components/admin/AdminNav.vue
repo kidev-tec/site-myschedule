@@ -14,6 +14,7 @@ const show = computed(() => route.path !== "/admin/login");
 
 const items = [
   { to: "/admin", label: "Estabelecimentos", name: "store" },
+  { to: "/admin/chamados", label: "Chamados", name: "chat" },
   { to: "/admin/users", label: "Usuários", name: "users" },
   { to: "/admin/subscribers", label: "Assinantes", name: "card" },
   { to: "/admin/profissionais", label: "Profissionais", name: "link" },
@@ -64,6 +65,10 @@ async function sair() {
               <path d="M3 9h1v10h16V9h1" />
               <path d="M3 9 5.5 4h13L21 9" />
               <path d="M9 19v-6h6v6" />
+            </template>
+            <template v-else-if="i.name === 'chat'">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
             </template>
             <template v-else-if="i.name === 'users'">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
