@@ -672,7 +672,9 @@ h2 { font-size: 1.1rem; display: flex; gap: .6rem; align-items: center; flex-wra
 .form { display: flex; flex-direction: column; gap: .8rem; }
 form.form:not(.card) { border-top: 1px solid #dbe4ee; padding-top: .8rem; }
 label { display: flex; flex-direction: column; gap: .25rem; font-size: .88rem; flex: 1; min-width: 170px; }
-label.check { flex-direction: row; align-items: center; }
+label.check { flex: 1 1 100%; flex-direction: row; align-items: center; gap: .7rem; padding: .7rem .8rem; border: 1px solid #b8c4d0; border-radius: 8px; font-size: .95rem; cursor: pointer; }
+label.check:has(input:checked) { border-color: #136fd0; background: #eef6ff; }
+label.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #136fd0; cursor: pointer; }
 input { padding: .45rem .55rem; border: 1px solid #b8c4d0; border-radius: 8px; font: inherit; min-width: 0; }
 .rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: .6rem; }
 .rates label { min-width: 0; }

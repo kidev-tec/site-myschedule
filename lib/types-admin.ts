@@ -205,3 +205,25 @@ export type BillingOverview = {
     price_cents: number | null;
   }[];
 };
+
+// Links de promoção (API 0041)
+
+export type PromoLink = {
+  id: string;
+  code: string;
+  name: string;
+  message: string;
+  plan: "monthly" | "annual";
+  price_cents: number;
+  monthly_cycles: number | null;
+  allow_installments: boolean;
+  emails: string[];
+  max_paid: number | null;
+  starts_at: string;
+  ends_at: string | null;
+  enabled: boolean;
+  status: "active" | "scheduled" | "ended" | "sold_out" | "off";
+  opened: number;
+  checkout: number;
+  paid: number;
+};
