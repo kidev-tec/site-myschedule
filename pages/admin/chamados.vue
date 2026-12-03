@@ -7,6 +7,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { api, ApiError } from "~/lib/api";
 import type { TicketsPage, TicketDetail, AdminTicket } from "~/lib/types-admin";
+import { canReply, nextStatuses } from "~/lib/ticket-status";
 import TicketStatusBadge from "~/components/admin/TicketStatusBadge.vue";
 import PaginationControl from "~/components/admin/PaginationControl.vue";
 
@@ -26,24 +27,7 @@ const reply = ref("");
 const sending = ref(false);
 const actionError = ref<string | null>(null);
 
-/** Transições permitidas (cadeia do SPEC RF-03 — espelho da validação da API). */
-const NEXT_STATUSES: Record<string, { value: string; label: string }[]> = {
-	open: [
-		{ value: "in_progress", label: "Em atendimento" },
-		{ value: "resolved", label: "Resolver" },
-		{ value: "closed", label: "Encerrar" },
-	],
-	in_progress: [
-		{ value: "resolved", label: "Resolver" },
-		{ value: "closed", label: "Encerrar" },
-	],
-	resolved: [
-		{ value: "closed", label: "Encerrar" },
-		{ value: "open", label: "Reabrir" },
-	],
-	closed: [{ value: "open", label: "Reabrir" }],
-};
-const transitions = () => NEXT_STATUSES[detail.value?.status ?? ""] ?? [];
+const transitions = () => nextStatuses(detail.value?.status);
 
 let debounce: ReturnType<typeof setTimeout> | undefined;
 function onSearch() {
@@ -259,7 +243,7 @@ onMounted(load);
 			</ol>
 
 			<div
-				v-if="detail.status !== 'closed'"
+				v-if="canReply(detail.status)"
 				class="reply"
 			>
 				<textarea
@@ -278,7 +262,7 @@ onMounted(load);
 			<p
 				v-else
 				class="closed-note"
-			>Chamado encerrado — reabra para responder.</p>
+			>{{ detail.status === "resolved" ? "Chamado resolvido" : "Chamado encerrado" }} — reabra para responder.</p>
 
 			<footer class="actions">
 				<button

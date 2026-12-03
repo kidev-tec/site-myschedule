@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
+import { canReply, nextStatuses } from "../lib/ticket-status";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p: string) => readFileSync(resolve(root, p), "utf8");
@@ -49,5 +50,31 @@ describe("admin-chamados front (AC-6)", () => {
 		for (const s of ["open", "in_progress", "resolved", "closed"]) {
 			expect(src).toContain(s);
 		}
+	});
+
+	it("só oferece as transições que a API aceita", () => {
+		const offered = ["open", "in_progress", "resolved", "closed"].flatMap((s) =>
+			nextStatuses(s).map((t) => `${s}→${t.value}`),
+		);
+		expect(offered.sort()).toEqual(
+			[
+				"open→in_progress",
+				"in_progress→resolved",
+				"resolved→closed",
+				"resolved→open",
+				"closed→open",
+			].sort(),
+		);
+		expect(nextStatuses(undefined)).toEqual([]);
+	});
+
+	it("só permite responder chamado aberto ou em atendimento", () => {
+		expect(canReply("open")).toBe(true);
+		expect(canReply("in_progress")).toBe(true);
+		expect(canReply("resolved")).toBe(false);
+		expect(canReply("closed")).toBe(false);
+		expect(read("pages/admin/chamados.vue")).toContain(
+			'v-if="canReply(detail.status)"',
+		);
 	});
 });
