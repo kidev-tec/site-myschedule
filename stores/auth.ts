@@ -2,6 +2,10 @@
  * Auth store — sessão Firebase individual por admin (decisão nº 2).
  * Allowlist é filtro de UX: email fora → nem chama a API; email dentro mas
  * sem role no banco → API responde 403 → logout imediato + mensagem neutra.
+ *
+ * `ensureInit()`: init é idempotente e o middleware ESPERA a reidratação da
+ * sessão (onAuthStateChanged) antes de decidir redirecionar — sem isso,
+ * refresh em /admin desloga porque o Pinia nasce vazio.
  */
 import {
   browserLocalPersistence,
@@ -14,6 +18,8 @@ import {
 import { defineStore } from "pinia";
 import { api, ApiError, setTokenGetter } from "~/lib/api";
 import { getFirebaseAuth, isAllowedEmail } from "~/lib/firebase";
+
+let initPromise: Promise<void> | null = null;
 
 type State = {
   email: string | null;
@@ -29,6 +35,11 @@ export const useAuthStore = defineStore("auth", {
     isLoggedIn: (s) => s.email !== null && !s.forbidden,
   },
   actions: {
+    /** Idempotente: retorna a mesma promise enquanto a sessão reidrata. */
+    ensureInit(): Promise<void> {
+      if (!initPromise) initPromise = this.init();
+      return initPromise;
+    },
     async init() {
       const auth = getFirebaseAuth();
       if (!auth) {

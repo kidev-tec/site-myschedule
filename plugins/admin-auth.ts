@@ -5,6 +5,6 @@ export default defineNuxtPlugin((nuxtApp) => {
   const path = nuxtApp._route?.path ?? "";
   if (path.startsWith("/admin")) {
     const auth = useAuthStore();
-    auth.init();
+    auth.ensureInit(); // fire-and-forget; o middleware também espera
   }
 });

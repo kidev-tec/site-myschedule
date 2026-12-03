@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import { useAuthStore } from "~/stores/auth";
 
 definePageMeta({ ssr: false, layout: "admin" });
@@ -12,6 +12,8 @@ const auth = useAuthStore();
 const email = ref("");
 const password = ref("");
 const showPassword = ref(false);
+const ready = ref(false);
+onMounted(() => { ready.value = true; });
 
 async function submit() {
   const ok = await auth.login(email.value, password.value);
@@ -31,9 +33,48 @@ async function submit() {
       <h1>Painel AGENVA</h1>
       <p>Agenda e clientes na palma da mão — gerencie tenants, assinaturas e auditoria da plataforma.</p>
       <ul class="checkline">
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tenants e assinaturas Asaas</li>
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Auditoria append-only</li>
-        <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Suspensão com transparência</li>
+        <li>
+          <svg
+            class="check"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M20 6 9 17l-5-5" /></svg>Tenants e assinaturas Asaas
+        </li>
+        <li>
+          <svg
+            class="check"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M20 6 9 17l-5-5" /></svg>Auditoria append-only
+        </li>
+        <li>
+          <svg
+            class="check"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          ><path d="M20 6 9 17l-5-5" /></svg>Suspensão com transparência
+        </li>
       </ul>
     </aside>
     <main class="form-side">
@@ -49,6 +90,7 @@ async function submit() {
         <input
           id="email"
           v-model="email"
+          :disabled="!ready"
           type="email"
           required
           autocomplete="username"
@@ -59,6 +101,7 @@ async function submit() {
           <input
             id="pass"
             v-model="password"
+            :disabled="!ready"
             :type="showPassword ? 'text' : 'password'"
             required
             autocomplete="current-password"
@@ -67,23 +110,47 @@ async function submit() {
           <button
             type="button"
             class="pass-toggle"
+            :disabled="!ready"
             :aria-label="showPassword ? 'Esconder senha' : 'Mostrar senha'"
             :aria-pressed="showPassword"
             @click="showPassword = !showPassword"
           >
-            {{ showPassword ? "🙈" : "👁" }}
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+              <circle
+                cx="12"
+                cy="12"
+                r="3"
+              />
+              <path
+                v-if="showPassword"
+                d="m3 3 18 18"
+              />
+            </svg>
           </button>
         </div>
-        <p
-          v-if="auth.error"
-          class="error"
-          role="alert"
-        >
-          {{ auth.error }}
-        </p>
+        <ClientOnly>
+          <p
+            v-if="auth.error"
+            class="error"
+            role="alert"
+          >
+            {{ auth.error }}
+          </p>
+        </ClientOnly>
         <button
           type="submit"
-          :disabled="auth.loading"
+          :disabled="auth.loading || !ready"
         >
           {{ auth.loading ? "Entrando…" : "Entrar" }}
         </button>
@@ -236,7 +303,12 @@ input:focus {
 .pass-wrap {
   position: relative;
 }
+.pass-wrap input {
+  box-sizing: border-box;
+  padding-right: 44px;
+}
 .pass-toggle {
+  color: var(--navy);
   position: absolute;
   top: 50%;
   right: 10px;

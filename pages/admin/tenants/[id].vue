@@ -95,7 +95,23 @@ const money = (cents?: number) =>
 
 <template>
   <section>
-    <p><NuxtLink to="/admin">← Tenants</NuxtLink></p>
+    <p class="back">
+      <NuxtLink to="/admin">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+        Tenants
+      </NuxtLink>
+    </p>
     <p v-if="loading">
       Carregando…
     </p>
@@ -234,6 +250,12 @@ const money = (cents?: number) =>
 </template>
 
 <style scoped>
+.back a {
+  display: inline-flex; align-items: center; gap: .3rem;
+  color: #136fd0; text-decoration: none; font-size: .9rem;
+}
+.back .icon { width: 15px; height: 15px; }
+
 dl { display: grid; grid-template-columns: 140px 1fr; gap: .35rem .75rem; font-size: .92rem; }
 dt { color: #555; }
 .error { color: #b00020; }
