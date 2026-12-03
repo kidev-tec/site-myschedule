@@ -3,7 +3,7 @@
  * /admin/planos — preços padrão, promoções, juros do parcelamento e
  * vencimentos. O que está aqui é o que o app mostra e cobra.
  */
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { api, ApiError } from "~/lib/api";
 import {
   money,
@@ -35,6 +35,12 @@ const historyFailed = ref(false);
 const error = ref<string | null>(null);
 const notice = ref<string | null>(null);
 const saving = ref(false);
+const confirming = ref<{
+  title: string;
+  lines: string[];
+  run: () => Promise<boolean>;
+} | null>(null);
+const confirmButton = ref<{ focus(): void } | null>(null);
 
 const settings = reactive<SettingsForm>({ monthly: "", annual: "", rates: {} });
 const form = ref<PromotionForm | null>(null);
@@ -98,23 +104,29 @@ async function save(run: () => Promise<unknown>, ok: string) {
   }
 }
 
-async function saveSettings() {
+function saveSettings() {
   const out = settingsBody(settings);
   if (!out.body) {
     error.value = out.error;
     return;
   }
   const { body } = out;
-  if (
-    !window.confirm(
-      `Confirmar os preços padrão?\n\nMensal: ${money(body.monthly_cents)}\nAnual: ${money(body.annual_cents)}\n\nVale para novas assinaturas. Quem já assinou não muda.`,
-    )
-  )
-    return;
-  await save(
-    () => api.patch("/v1/admin/billing/settings", body),
-    "Preços salvos.",
-  );
+  const rates = Object.entries(body.installment_rates);
+  error.value = null;
+  confirming.value = {
+    title: "Salvar preços padrão e juros?",
+    lines: [
+      `Mensal: ${money(body.monthly_cents)}`,
+      `Anual: ${money(body.annual_cents)}`,
+      `Parcelas: ${rates.map(([n, r]) => `${n}x com ${moneyInput(r)}%`).join(", ") || "nenhuma"}`,
+      "Vale para novas assinaturas. Quem já assinou não muda.",
+    ],
+    run: () =>
+      save(
+        () => api.patch("/v1/admin/billing/settings", body),
+        "Preços salvos.",
+      ),
+  };
 }
 
 async function savePromotion() {
@@ -136,17 +148,37 @@ async function savePromotion() {
   if (ok) form.value = null;
 }
 
-async function toggle(p: Promotion) {
-  const question = p.enabled
-    ? `Desligar "${p.name}"? Novas assinaturas passam a pagar o preço padrão.`
-    : `Ligar "${p.name}"?`;
-  if (!window.confirm(question)) return;
-  await save(
-    () =>
-      api.patch(`/v1/admin/billing/promotions/${p.id}`, { enabled: !p.enabled }),
-    p.enabled ? "Promoção desligada." : "Promoção ligada.",
-  );
+function toggle(p: Promotion) {
+  error.value = null;
+  confirming.value = {
+    title: p.enabled ? `Desligar "${p.name}"?` : `Ligar "${p.name}"?`,
+    lines: [
+      p.enabled
+        ? "Novas assinaturas passam a pagar o preço padrão."
+        : "Ela vale nas datas escolhidas.",
+    ],
+    run: () =>
+      save(
+        () =>
+          api.patch(`/v1/admin/billing/promotions/${p.id}`, {
+            enabled: !p.enabled,
+          }),
+        p.enabled ? "Promoção desligada." : "Promoção ligada.",
+      ),
+  };
 }
+
+/** Confirmação na própria página: alguns navegadores bloqueiam a do sistema. */
+async function confirmNow() {
+  const run = confirming.value?.run;
+  if (run && (await run())) confirming.value = null;
+}
+
+watch(confirming, async (now) => {
+  if (!now) return;
+  await nextTick();
+  confirmButton.value?.focus();
+});
 
 const lastInstallment = computed(() => data.value?.current.annual.installments.at(-1));
 
@@ -212,18 +244,11 @@ onMounted(load);
     </p>
 
     <p
-      v-if="error"
+      v-if="error && !data"
       class="error"
       role="alert"
     >
       {{ error }}
-    </p>
-    <p
-      v-if="notice"
-      class="ok"
-      role="status"
-    >
-      {{ notice }}
     </p>
     <button
       v-if="error && !data"
@@ -543,6 +568,83 @@ onMounted(load);
         </ul>
       </div>
     </template>
+
+    <!-- fica sempre à vista, mesmo com a página rolada -->
+    <div
+      v-if="notice"
+      class="ok toast"
+      role="status"
+    >
+      {{ notice }}
+      <button
+        type="button"
+        @click="notice = null"
+      >
+        OK
+      </button>
+    </div>
+    <div
+      v-else-if="error && data && !confirming"
+      class="error toast"
+      role="alert"
+    >
+      {{ error }}
+      <button
+        type="button"
+        @click="error = null"
+      >
+        OK
+      </button>
+    </div>
+
+    <div
+      v-if="confirming"
+      class="overlay"
+      @click.self="confirming = null"
+      @keydown.esc="confirming = null"
+    >
+      <div
+        class="card confirm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+      >
+        <h2 id="confirm-title">
+          {{ confirming.title }}
+        </h2>
+        <p
+          v-for="line in confirming.lines"
+          :key="line"
+        >
+          {{ line }}
+        </p>
+        <p
+          v-if="error"
+          class="error"
+          role="alert"
+        >
+          {{ error }}
+        </p>
+        <div class="actions">
+          <button
+            ref="confirmButton"
+            type="button"
+            class="primary"
+            :disabled="saving"
+            @click="confirmNow"
+          >
+            Confirmar
+          </button>
+          <button
+            type="button"
+            :disabled="saving"
+            @click="confirming = null"
+          >
+            Voltar
+          </button>
+        </div>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -582,5 +684,8 @@ td.actions button + button { margin-left: .4rem; }
 .history small { margin-left: .5rem; }
 .muted, small { color: #5b6572; font-size: .87rem; }
 .error { padding: .6rem .8rem; border: 1px solid #fca5a5; background: #fef2f2; color: #991b1b; border-radius: 8px; }
+.toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; gap: .8rem; align-items: center; max-width: calc(100vw - 2rem); box-shadow: 0 6px 24px rgba(0, 0, 0, .2); }
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(11, 34, 57, .55); display: grid; place-items: center; padding: 1rem; }
+.confirm { width: 100%; max-width: 440px; }
 .ok { padding: .6rem .8rem; border: 1px solid #86efac; background: #f0fdf4; color: #166534; border-radius: 8px; }
 </style>
