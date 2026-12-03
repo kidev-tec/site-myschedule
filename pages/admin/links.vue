@@ -105,7 +105,9 @@ function fmt(iso: string | null) {
   return iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "—";
 }
 function planText(l: PromoLink) {
-  if (l.plan === "annual") return `Anual${l.allow_installments ? ", pode parcelar" : ", só à vista"}`;
+  if (l.plan === "annual") return l.allow_installments
+      ? `Anual, até ${l.max_installments ?? 12}x ${l.interest_free ? "sem juros" : "com os juros da tabela"}`
+      : "Anual, só à vista";
   return `Mensal, ${l.monthly_cycles ? `por ${l.monthly_cycles} ${l.monthly_cycles === 1 ? "mês" : "meses"}` : "sem fim"}`;
 }
 
@@ -196,7 +198,27 @@ onMounted(load);
             v-model="form.installments"
             type="checkbox"
           >
-          <span><strong>Pode parcelar no cartão</strong><br><small>Usa os juros de Planos e preços</small></span>
+          <span><strong>Pode parcelar no cartão</strong><br><small>Desmarcado: só à vista</small></span>
+        </label>
+      </div>
+      <div
+        v-if="form.plan === 'annual' && form.installments"
+        class="row"
+      >
+        <label>Parcelar até
+          <select v-model="form.maxInstallments">
+            <option
+              v-for="n in 11"
+              :key="n"
+              :value="String(n + 1)"
+            >{{ n + 1 }}x</option>
+          </select>
+        </label>
+        <label>Juros
+          <select v-model="form.interestFree">
+            <option :value="false">Usar a tabela de Planos e preços</option>
+            <option :value="true">Sem juros (as taxas do cartão ficam por sua conta)</option>
+          </select>
         </label>
       </div>
       <div class="row">
