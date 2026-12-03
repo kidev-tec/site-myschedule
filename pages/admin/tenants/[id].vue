@@ -131,7 +131,7 @@ const money = (cents?: number) =>
       </h1>
       <dl>
         <dt>Slug</dt><dd>{{ detail.slug }}</dd>
-        <dt>Owner</dt><dd>{{ detail.owner_email ?? "—" }}</dd>
+        <dt>Owner</dt><dd>{{ detail.owner_name ?? detail.owner_email ?? "—" }}</dd>
         <dt>Segmento</dt><dd>{{ detail.business_type }}</dd>
         <dt>Fuso</dt><dd>{{ detail.timezone }}</dd>
         <dt>Criado em</dt><dd>{{ fmt(detail.created_at) }}</dd>
