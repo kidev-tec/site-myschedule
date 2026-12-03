@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.1] — 2026-12-03
+
+### Correções e refinamentos do painel administrativo
+- Refresh aguarda a restauração da sessão antes de redirecionar.
+- Login preserva layout, noindex e identidade visual; controles aguardam hidratação e toggle de senha acessível usa SVG.
+- Menu, paginação e navegação usam ícones SVG e logo AGENVA.
+- Regressão validada com 61 testes unitários e 7 E2E.
+- Manifesto alinhado à versão do changelog; primeira tag desta sequência: v0.4.1.
+
 ## [0.4.0] — 2026-12-02 (feat/admin-wiring, PR #11)
 
 ### Admin wiring: env Firebase + ícones checkline + noindex/robots (SPEC-admin-wiring v1.0.0)
