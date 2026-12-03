@@ -105,6 +105,8 @@ async function save(run: () => Promise<unknown>, ok: string) {
 }
 
 function saveSettings() {
+  // aviso antigo não pode esconder um erro novo
+  notice.value = null;
   const out = settingsBody(settings);
   if (!out.body) {
     error.value = out.error;
@@ -130,6 +132,8 @@ function saveSettings() {
 }
 
 async function savePromotion() {
+  // aviso antigo não pode esconder um erro novo
+  notice.value = null;
   const f = form.value;
   if (!f) return;
   const out = promotionBody(f);
@@ -149,6 +153,7 @@ async function savePromotion() {
 }
 
 function toggle(p: Promotion) {
+  notice.value = null;
   error.value = null;
   confirming.value = {
     title: p.enabled ? `Desligar "${p.name}"?` : `Ligar "${p.name}"?`,
