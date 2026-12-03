@@ -98,6 +98,12 @@ describe("preços padrão", () => {
 });
 
 describe("página", () => {
+  it("confirma na própria página (há navegador que bloqueia a do sistema)", () => {
+    const src = read("pages/admin/planos.vue");
+    expect(src).not.toMatch(/window\.confirm|[^a-zA-Z]confirm\(/);
+    expect(src).toContain('role="dialog"');
+  });
+
   it("protegida pelo login do painel e no menu", () => {
     const src = read("pages/admin/planos.vue");
     expect(src).toContain('middleware: "admin"');
