@@ -16,7 +16,7 @@ describe("admin-chamados front (AC-6)", () => {
 		const src = read(f);
 		expect(src).toContain('middleware: "admin"');
 		expect(src).toContain("/v1/admin/tickets");
-		expect(src).toContain('"/v1/admin/tickets/${id}"');
+		expect(src).toContain("`/v1/admin/tickets/${");
 		expect(src).toContain("/messages");
 	});
 
