@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.minhaagenda.minha_agenda_app",
+      "sha256_cert_fingerprints": [
+        "A1:EC:D1:45:85:22:51:4A:6E:8B:10:C8:10:F4:86:CD:B8:1F:5B:CA:00:EC:7A:FC:D6:8D:AF:27:63:13:DB:96"
+      ]
+    }
+  }
+]

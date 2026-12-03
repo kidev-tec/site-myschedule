@@ -18,6 +18,7 @@ const items = [
   { to: "/admin/users", label: "Usuários", name: "users" },
   { to: "/admin/subscribers", label: "Assinantes", name: "card" },
   { to: "/admin/planos", label: "Planos e preços", name: "tag" },
+  { to: "/admin/links", label: "Links de promoção", name: "link" },
   { to: "/admin/profissionais", label: "Profissionais", name: "link" },
   { to: "/admin/audit", label: "Auditoria", name: "doc" },
 ];

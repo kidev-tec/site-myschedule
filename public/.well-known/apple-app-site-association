@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["QN5U3D5244.com.minhaagenda.minhaAgendaApp"],
+        "components": [{ "/": "/promo/*" }]
+      }
+    ]
+  }
+}
