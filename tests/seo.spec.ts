@@ -24,11 +24,11 @@ describe('SEO — JSON-LD', () => {
     expect(graph['@context']).toBe('https://schema.org')
   })
 
-  it('MobileApplication declara oferta BRL 29.90', () => {
+  it('MobileApplication não declara preço fixo', () => {
     const html = readOut('index.html')
     const graph = JSON.parse(html.match(/application\/ld\+json[^>]*>([\s\S]*?)<\/script>/)![1]!)
     const app = graph['@graph'].find((n: { '@type': string }) => n['@type'] === 'MobileApplication')
-    expect(app.offers).toMatchObject({ price: '29.90', priceCurrency: 'BRL' })
+    expect(app.offers).toBeUndefined()
   })
 
   it('canonical aponta para a URL do site', () => {

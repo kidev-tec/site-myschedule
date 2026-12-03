@@ -142,3 +142,66 @@ export type TicketsPage = {
   page_size: number;
   total: number;
 };
+
+// Planos e preços (API 0040)
+
+export type PromotionStatus = "off" | "scheduled" | "active" | "ended";
+
+export type Promotion = {
+  id: string;
+  name: string;
+  message: string;
+  monthly_cents: number | null;
+  annual_cents: number | null;
+  monthly_cycles: number | null;
+  starts_at: string;
+  ends_at: string | null;
+  enabled: boolean;
+  status: PromotionStatus;
+};
+
+export type CurrentPlans = {
+  monthly: { price_cents: number; regular_cents: number };
+  annual: {
+    price_cents: number;
+    regular_cents: number;
+    savings_cents: number;
+    installments: {
+      count: number;
+      installment_cents: number;
+      total_cents: number;
+    }[];
+  };
+  promotion: {
+    name: string;
+    message: string;
+    monthly: boolean;
+    annual: boolean;
+    monthly_cycles: number | null;
+    ends_at: string | null;
+  } | null;
+};
+
+export type BillingPanel = {
+  settings: {
+    monthly_cents: number;
+    annual_cents: number;
+    installment_rates: Record<string, number>;
+    updated_at: string;
+  };
+  promotions: Promotion[];
+  current: CurrentPlans;
+};
+
+export type BillingOverview = {
+  items: {
+    id: string;
+    name: string;
+    owner_email: string | null;
+    plan: "monthly" | "annual" | null;
+    status: string;
+    canceled: boolean;
+    paid_until: string | null;
+    price_cents: number | null;
+  }[];
+};
