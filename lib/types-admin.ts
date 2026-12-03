@@ -4,6 +4,7 @@ export type TenantListItem = {
   name: string;
   slug: string;
   owner_email: string | null;
+  owner_name: string | null;
   subscription_status: string;
   trial_ends_at: string | null;
   suspended_at: string | null;
