@@ -17,6 +17,7 @@ const items = [
   { to: "/admin/chamados", label: "Chamados", name: "chat" },
   { to: "/admin/users", label: "Usuários", name: "users" },
   { to: "/admin/subscribers", label: "Assinantes", name: "card" },
+  { to: "/admin/planos", label: "Planos e preços", name: "tag" },
   { to: "/admin/profissionais", label: "Profissionais", name: "link" },
   { to: "/admin/audit", label: "Auditoria", name: "doc" },
 ];
@@ -79,6 +80,10 @@ async function sair() {
             <template v-else-if="i.name === 'card'">
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <path d="M2 10h20" />
+            </template>
+            <template v-else-if="i.name === 'tag'">
+              <path d="M12 2H3v9l10 10 8.5-8.5Z" />
+              <circle cx="7.5" cy="6.5" r="1" />
             </template>
             <template v-else-if="i.name === 'link'">
               <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />

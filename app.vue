@@ -29,7 +29,6 @@ const schema = [
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Android, iOS',
     description: site.seo.description,
-    offers: { '@type': 'Offer', price: '29.90', priceCurrency: 'BRL' },
   },
   {
     '@type': 'FAQPage',
