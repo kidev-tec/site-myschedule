@@ -73,7 +73,7 @@ export const useCustomerStore = defineStore("customer", {
       setTokenGetter(async () => {
         const u = getCustomerAuth()?.currentUser;
         return u ? getIdTokenResult(u) : null;
-      });
+      }, "customer");
     },
     /** Espelha a conta na API (cria na primeira vez). */
     async useUser(user: User | null, name?: string) {

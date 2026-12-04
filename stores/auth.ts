@@ -40,7 +40,7 @@ export const useAuthStore = defineStore("auth", {
       setTokenGetter(async () => {
         const u = getFirebaseAuth()?.currentUser;
         return u ? getIdTokenResult(u) : null;
-      });
+      }, "admin");
     },
     /** Idempotente: retorna a mesma promise enquanto a sessão reidrata. */
     ensureInit(): Promise<void> {

@@ -18,18 +18,32 @@ export class ApiError extends Error {
   }
 }
 
-let tokenGetter: () => Promise<IdTokenResult | null> = async () => null;
+type TokenGetter = () => Promise<IdTokenResult | null>;
+export type Area = "admin" | "customer";
 
-/** Injetado pelo auth store (evita ciclo de import firebase ⇄ api). */
-export function setTokenGetter(fn: () => Promise<IdTokenResult | null>) {
-  tokenGetter = fn;
+/**
+ * Um login para cada área: o painel (/v1/admin/*) e o cliente (o resto).
+ * A escolha é pelo endereço da chamada, então uma aba de cliente nunca troca
+ * o login usado pelo painel (e vice-versa).
+ */
+const getters: Record<Area, TokenGetter> = {
+  admin: async () => null,
+  customer: async () => null,
+};
+
+/** Injetado pelos stores (evita ciclo de import firebase ⇄ api). */
+export function setTokenGetter(fn: TokenGetter, area: Area = "admin") {
+  getters[area] = fn;
 }
+
+export const areaOf = (path: string): Area =>
+  path.startsWith("/v1/admin") ? "admin" : "customer";
 
 async function request<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<T> {
-  const token = await tokenGetter();
+  const token = await getters[areaOf(path)]();
   const headers: Record<string, string> = {
     "content-type": "application/json",
     ...(init.headers as Record<string, string> | undefined),
