@@ -128,6 +128,8 @@ export type AdminTicket = {
   status: string;
   business_id: string;
   business_name?: string;
+  /** prévia da última mensagem da thread (exposta pela lista /v1/admin/tickets) */
+  last_message: string | null;
   created_at: string;
   updated_at: string;
 };
