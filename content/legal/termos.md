@@ -45,16 +45,16 @@ manutenções. Não garantimos que o serviço seja ininterrupto.
 O AGENVA é um serviço pago por assinatura. Para criar e editar
 agendamentos é necessária uma assinatura ativa desde o início.
 Há os planos **mensal** e **anual**. Os preços, as promoções e as condições
-aparecem no app antes do pagamento.
+de cada plano aparecem antes do pagamento.
 
 - **Mensal:** renova todo mês, até você cancelar. Se a promoção tiver prazo,
-  o app mostra por quantos meses ela vale e o preço seguinte.
+  mostramos por quantos meses ela vale e o preço seguinte.
 - **Anual:** um pagamento vale 12 meses e não renova sozinho. À vista não tem
-  juros; parcelado no cartão pode ter, e o app mostra o total antes.
+  juros; parcelado no cartão pode ter, e o total aparece antes.
 - **Atraso:** depois do vencimento, você usa normalmente por mais 3 dias.
   Depois, seus dados ficam disponíveis somente para leitura.
-- **Cancelamento:** você cancela a cobrança mensal quando quiser, em Minha
-  assinatura, e usa até o fim do período já pago.
+- **Cancelamento:** você cancela a cobrança mensal quando quiser e usa até o
+  fim do período já pago.
 
 ## 8. Recebimento online (Asaas)
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.1] — 2026-12-04
+
+### Privacidade e termos abertos pelo app
+- `/privacidade` e `/termos` sem menu nem rodapé com links: só a marca. O app abre essas páginas, e por elas não se chega aos planos nem à assinatura (regras da Apple e do Google).
+- Termos §7: tirada a menção a pagar "no app" e a "Minha assinatura".
+
 ## [0.6.0] — 2026-12-04
 
 ### Assinatura feita no site (app nas lojas sem compra)
