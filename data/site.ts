@@ -34,8 +34,7 @@ export const site = {
       'AGENVA é multi-segmento: organize os atendimentos do seu negócio em um só lugar — agenda, clientes, WhatsApp, Google Calendar e cobrança mensal simples. Da barbearia à veterinária, da clínica ao pet shop.',
     primaryCta: 'Baixar o app',
     secondaryCta: 'Falar no WhatsApp',
-    // Prova curta (ADR-S05): preço promocional de lançamento por tempo limitado — sem trial público.
-    proof: 'R$ 29,90/mês — preço promocional de lançamento, por tempo limitado.',
+    proof: 'Planos mensal e anual.',
   },
 
   steps: [
@@ -141,15 +140,10 @@ export const site = {
   ],
 
   pricing: {
-    // Plano único confirmado: ASAAS_PLAN_VALUE=2990, ciclo MONTHLY (feat/billing-asaas).
-    // ADR-S05: R$ 29,90 é preço promocional de lançamento (por tempo limitado) — nunca vitalício.
-    heading: 'Preço simples',
-    price: 'R$ 29,90',
-    period: '/mês',
-    planName: 'Plano mensal',
-    // ADR-S05: badge de urgência sem data inventada (framing, não countdown).
-    badge: 'Preço de lançamento — por tempo limitado',
-    note: 'Um único plano mensal, sem surpresa. Cancele quando quiser.',
+    // Valores vêm do painel (GET /v1/plans) — nada de preço fixo aqui.
+    heading: 'Planos e preços',
+    loading: 'Planos mensal e anual. Carregando preços…',
+    unavailable: 'Planos mensal e anual. Veja os preços atuais no app.',
   },
 
   faq: [
@@ -166,12 +160,12 @@ export const site = {
     {
       question: 'Preciso pagar para usar?',
       answer:
-        'Sim. Para criar e editar agendamentos é necessária uma assinatura ativa — R$ 29,90/mês no preço promocional de lançamento (por tempo limitado). Você pode cancelar quando quiser; seus dados permanecem acessíveis em modo somente leitura.',
+        'Sim. Para criar e editar agendamentos é necessária uma assinatura ativa, no plano mensal ou anual. Os preços atuais estão na seção Preços e no app. Você pode cancelar quando quiser; seus dados permanecem acessíveis em modo somente leitura.',
     },
     {
       question: 'Posso cancelar quando quiser?',
       answer:
-        'Sim. O cancelamento é livre e os seus dados permanecem acessíveis em modo somente leitura após o cancelamento.',
+        'Sim. No plano mensal, você cancela no app e usa até o fim do período já pago. O plano anual não renova sozinho. Os seus dados permanecem acessíveis em modo somente leitura depois disso.',
     },
     {
       question: 'O que acontece com meus dados e os dos meus clientes?',
@@ -199,6 +193,8 @@ export const site = {
 
   legal: {
     lastUpdated: '01/12/2026',
+    // Termos mudam em data própria (a privacidade não mudou)
+    termsUpdated: '04/12/2026',
     privacyPath: '/privacidade',
     termsPath: '/termos',
   },

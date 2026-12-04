@@ -109,7 +109,7 @@ function fmt(iso: string | null) {
           :key="t.id"
         >
           <td>{{ t.name }}</td>
-          <td>{{ t.owner_email ?? "—" }}</td>
+          <td>{{ t.owner_name ?? t.owner_email ?? "—" }}</td>
           <td>
             <TenantStatusBadge
               :suspended-at="t.suspended_at"

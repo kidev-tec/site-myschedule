@@ -2,7 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { site, siteUrl } from './data/site'
 
 // RF-S1 / ADR-S01 — SSG puro:
-//  - sem `server/`, sem runtimeConfig, sem routeRules, sem fetch remoto
+//  - sem `server/`, sem fetch remoto no build
 //  - `nuxt generate` produz todo o site em `.output/public/`
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
@@ -24,6 +24,13 @@ export default defineNuxtConfig({
       firebaseMessagingSenderId: '',
       apiBaseUrl: '',
       adminEmails: '',
+    },
+  },
+
+  // a Apple pede JSON e o arquivo não tem extensão
+  routeRules: {
+    '/.well-known/apple-app-site-association': {
+      headers: { 'content-type': 'application/json' },
     },
   },
 

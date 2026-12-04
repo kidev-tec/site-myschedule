@@ -73,7 +73,7 @@ describe('AC2 — páginas LGPD', () => {
   it('termos contém título, data e seções migradas', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('01/12/2026')
+    expect(html).toContain('04/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
   })
@@ -120,14 +120,11 @@ describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SP
     }
   })
 
-  it('G-T2 promo presente: preço promocional de lançamento nas superfícies hero/pricing/FAQ', () => {
+  it('G-T2 preço nunca fica fixo no HTML (vem do painel)', () => {
     const html = readOut('index.html')
-    expect(html).toContain('R$ 29,90')
-    expect(html).toContain('/mês')
-    expect(html).toContain('preço promocional de lançamento')
-    expect(html).toContain('Preço de lançamento — por tempo limitado')
-    expect(html).toContain('por tempo limitado')
-    expect(html).toContain('Cancele quando quiser')
+    expect(html).not.toContain('29,90')
+    expect(html).not.toContain('"price":')
+    expect(html).toContain('Planos mensal e anual')
   })
 
   it('G-T3 nunca vitalício nem urgência inventada (R3/R4)', () => {
@@ -140,13 +137,11 @@ describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SP
     expect(html.match(/a partir de|desconto|checkout/i)).toBeNull()
   })
 
-  it('G-T5 JSON-LD: FAQPage sem trial; MobileApplication offers 29.90 BRL', () => {
+  it('G-T5 JSON-LD: FAQPage sem trial; MobileApplication sem preço fixo', () => {
     const html = readOut('index.html')
     const faqLd = html.slice(html.indexOf('"@type":"FAQPage"'))
     expect(faqLd.match(/15 dias|teste gr[áa]tis|per[íi]odo de teste|trial/i)).toBeNull()
     expect(html).toContain('"@type":"MobileApplication"')
-    expect(html).toContain('"price":"29.90"')
-    expect(html).toContain('"priceCurrency":"BRL"')
   })
 
   it('G-T6 meta/OG textuais intactos e sem trial (RF-T7, R1)', () => {
@@ -174,14 +169,8 @@ describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SP
 })
 
 describe('Conteúdo comercial (gates)', () => {
-  it('Preço único confirmado R$ 29,90/mês (ASAAS_PLAN_VALUE=2990, ciclo MONTHLY)', () => {
-    const html = readOut('index.html')
-    expect(html).toContain('R$ 29,90')
-    expect(html).toContain('/mês')
-    // G-S2 bloqueia variações: sem desconto, sem "a partir de", sem checkout no site
-    for (const forbidden of [/a partir de|desconto|checkout/i]) {
-      expect(html.match(forbidden), `conteúdo comercial proibido: ${forbidden}`).toBeNull()
-    }
+  it('G-S2 mantido: sem checkout no site', () => {
+    expect(readOut('index.html').match(/a partir de|desconto|checkout/i)).toBeNull()
   })
 
   it('G-S1 pendente: sem URL TestFlight (CTA cai no WhatsApp/âncora)', () => {

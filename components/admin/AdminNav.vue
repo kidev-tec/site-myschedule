@@ -14,8 +14,11 @@ const show = computed(() => route.path !== "/admin/login");
 
 const items = [
   { to: "/admin", label: "Estabelecimentos", name: "store" },
+  { to: "/admin/chamados", label: "Chamados", name: "chat" },
   { to: "/admin/users", label: "Usuários", name: "users" },
   { to: "/admin/subscribers", label: "Assinantes", name: "card" },
+  { to: "/admin/planos", label: "Planos e preços", name: "tag" },
+  { to: "/admin/links", label: "Links de promoção", name: "link" },
   { to: "/admin/profissionais", label: "Profissionais", name: "link" },
   { to: "/admin/audit", label: "Auditoria", name: "doc" },
 ];
@@ -65,6 +68,10 @@ async function sair() {
               <path d="M3 9 5.5 4h13L21 9" />
               <path d="M9 19v-6h6v6" />
             </template>
+            <template v-else-if="i.name === 'chat'">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </template>
             <template v-else-if="i.name === 'users'">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
               <circle cx="9" cy="7" r="4" />
@@ -74,6 +81,10 @@ async function sair() {
             <template v-else-if="i.name === 'card'">
               <rect x="2" y="5" width="20" height="14" rx="2" />
               <path d="M2 10h20" />
+            </template>
+            <template v-else-if="i.name === 'tag'">
+              <path d="M12 2H3v9l10 10 8.5-8.5Z" />
+              <circle cx="7.5" cy="6.5" r="1" />
             </template>
             <template v-else-if="i.name === 'link'">
               <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
