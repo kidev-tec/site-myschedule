@@ -236,3 +236,97 @@ export type PromoLink = {
   checkout: number;
   paid: number;
 };
+
+/** SPEC-metrics-dashboard §5 — GET /v1/admin/metrics (ISO UTC, centavos int). */
+export type MetricsMeta = {
+  generated_at: string;
+  plan_value_cents: number;
+  price_source: string;
+  churn_note: string;
+};
+
+export type MetricsTop = {
+  total_tenants: number;
+  active: number;
+  past_due: number;
+  trial: number;
+  incomplete: number;
+  pilot: number;
+  canceled_total: number;
+  suspended: number;
+  mrr_cents: number;
+  mrr_at_risk_cents: number;
+  past_due_pct: number;
+  churn_30d_count: number;
+  churn_30d_rate: number;
+  ltv_avg_cents: number;
+};
+
+export type MetricsFunnelWindow = {
+  signups: number;
+  checkout_started: number;
+  paid: number;
+  signup_to_checkout_pct: number;
+  checkout_to_paid_pct: number;
+  signup_to_paid_pct: number;
+};
+
+export type MetricsCohort = {
+  cohort_month: string;
+  signups: number;
+  retained: number[];
+};
+
+export type MetricsUsageItem = {
+  business_id: string;
+  name: string;
+  owner_email: string | null;
+  subscription_status: string;
+  suspended: boolean;
+  appts_last_30d: number;
+  appts_prev_30d: number;
+  appts_last_14d: number;
+  appts_prev_14d: number;
+  usage_declining: boolean;
+  noshow_pct: number;
+  clients: number;
+  gcal_connected: boolean;
+  whatsapp_pro: boolean;
+  finance_used: boolean;
+};
+
+export type MetricsUsage = {
+  page: number;
+  page_size: number;
+  total: number;
+  items: MetricsUsageItem[];
+};
+
+export type MetricsTickets = {
+  created_30d: number;
+  open_now: number;
+  in_progress_now: number;
+  resolved_30d: number;
+  avg_first_response_min: number | null;
+  resolved_48h_pct: number;
+};
+
+export type MetricsSuperUser = {
+  business_id: string;
+  name: string;
+  owner_email: string | null;
+  appts_last_30d: number;
+};
+
+export type MetricsResponse = {
+  meta: MetricsMeta;
+  top: MetricsTop;
+  funnel: { last_30d: MetricsFunnelWindow; all_time: MetricsFunnelWindow };
+  cohorts: MetricsCohort[];
+  usage: MetricsUsage;
+  tickets: MetricsTickets;
+  rankings: {
+    plans: Record<string, Record<string, number>>;
+    super_users: MetricsSuperUser[];
+  };
+};

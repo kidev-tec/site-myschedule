@@ -13,7 +13,8 @@ const auth = useAuthStore();
 const show = computed(() => route.path !== "/admin/login");
 
 const items = [
-  { to: "/admin", label: "Estabelecimentos", name: "store" },
+  { to: "/admin", label: "Visão geral", name: "chart" },
+  { to: "/admin/tenants", label: "Estabelecimentos", name: "store" },
   { to: "/admin/chamados", label: "Chamados", name: "chat" },
   { to: "/admin/users", label: "Usuários", name: "users" },
   { to: "/admin/subscribers", label: "Assinantes", name: "card" },
@@ -63,7 +64,11 @@ async function sair() {
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <template v-if="i.name === 'store'">
+            <template v-if="i.name === 'chart'">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+              <path d="M7 15l4-6 3 4 4-7" />
+            </template>
+            <template v-else-if="i.name === 'store'">
               <path d="M3 9h1v10h16V9h1" />
               <path d="M3 9 5.5 4h13L21 9" />
               <path d="M9 19v-6h6v6" />
@@ -74,17 +79,31 @@ async function sair() {
             </template>
             <template v-else-if="i.name === 'users'">
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
+              <circle
+                cx="9"
+                cy="7"
+                r="4"
+              />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </template>
             <template v-else-if="i.name === 'card'">
-              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <rect
+                x="2"
+                y="5"
+                width="20"
+                height="14"
+                rx="2"
+              />
               <path d="M2 10h20" />
             </template>
             <template v-else-if="i.name === 'tag'">
               <path d="M12 2H3v9l10 10 8.5-8.5Z" />
-              <circle cx="7.5" cy="6.5" r="1" />
+              <circle
+                cx="7.5"
+                cy="6.5"
+                r="1"
+              />
             </template>
             <template v-else-if="i.name === 'link'">
               <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
