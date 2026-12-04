@@ -20,22 +20,11 @@ const bodyHtml = renderLegalMarkdown(header.body)
 
 <template>
   <div>
-    <SiteHeader />
+    <LegalHeader />
     <main
       id="conteudo"
       class="mx-auto max-w-3xl px-4 py-10"
     >
-      <nav
-        aria-label="Navegação"
-        class="mb-6"
-      >
-        <NuxtLink
-          to="/"
-          class="text-sm font-semibold text-agenva-blue hover:underline"
-        >
-          ← Voltar ao início
-        </NuxtLink>
-      </nav>
       <article class="legal">
         <h1>{{ header.title }}</h1>
         <p class="legal-date">
@@ -48,6 +37,6 @@ const bodyHtml = renderLegalMarkdown(header.body)
         <div v-html="bodyHtml" />
       </article>
     </main>
-    <SiteFooter />
+    <LegalFooter />
   </div>
 </template>

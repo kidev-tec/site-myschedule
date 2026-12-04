@@ -168,3 +168,21 @@ describe("conta", () => {
     expect(read("pages/assinatura.vue")).not.toMatch(/confirm\(/);
   });
 });
+
+describe("privacidade e termos (abertos pelo app)", () => {
+  it.each(["pages/privacidade.vue", "pages/termos.vue"])("%s: só a marca, sem menu nem links", (p) => {
+    const src = read(p);
+    expect(src).toContain("<LegalHeader />");
+    expect(src).toContain("<LegalFooter />");
+    expect(src).not.toMatch(/SiteHeader|SiteFooter|NuxtLink|<a\b/);
+  });
+
+  it.each(["components/LegalHeader.vue", "components/LegalFooter.vue"])("%s não tem links", (p) => {
+    expect(read(p)).not.toMatch(/NuxtLink|<a\b|href/);
+  });
+
+  it("os termos não mandam pagar no app nem citam a página de assinatura", () => {
+    const md = read("content/legal/termos.md");
+    expect(md).not.toMatch(/no app antes|Minha\s+assinatura|agenva\.app\.br/);
+  });
+});
