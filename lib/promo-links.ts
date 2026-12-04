@@ -32,6 +32,9 @@ export type LinkForm = {
   price: string;
   cycles: string;
   installments: boolean;
+  /** "12" = até 12x */
+  maxInstallments: string;
+  interestFree: boolean;
   emails: string;
   max: string;
   startsAt: string;
@@ -48,6 +51,8 @@ export function linkForm(l?: PromoLink): LinkForm {
     price: moneyInput(l?.price_cents ?? null),
     cycles: l?.monthly_cycles ? String(l.monthly_cycles) : "",
     installments: l?.allow_installments ?? false,
+    maxInstallments: String(l?.max_installments ?? 12),
+    interestFree: l?.interest_free ?? false,
     emails: l?.emails.join("\n") ?? "",
     max: l?.max_paid ? String(l.max_paid) : "",
     startsAt: toLocalInput(l?.starts_at ?? new Date().toISOString()),
@@ -62,6 +67,7 @@ export function linkBody(f: LinkForm) {
   if (!price) return { error: "Escreva o preço assim: 29,90" };
   const starts = fromLocalInput(f.startsAt);
   if (!starts) return { error: "Informe quando o link começa a valer" };
+  const parcels = f.plan === "annual" && f.installments;
   return {
     body: {
       name: f.name.trim(),
@@ -70,7 +76,10 @@ export function linkBody(f: LinkForm) {
       price_cents: price,
       monthly_cycles:
         f.plan === "monthly" && f.cycles !== "" ? Number(f.cycles) : null,
-      allow_installments: f.plan === "annual" && f.installments,
+      allow_installments: parcels,
+      max_installments:
+        parcels && f.maxInstallments !== "12" ? Number(f.maxInstallments) : null,
+      interest_free: parcels && f.interestFree,
       emails: f.emails.split(/[\s,;]+/).filter(Boolean),
       max_paid: f.max === "" ? null : Number(f.max),
       starts_at: starts,

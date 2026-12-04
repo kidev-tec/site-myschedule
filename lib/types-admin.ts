@@ -217,6 +217,8 @@ export type PromoLink = {
   price_cents: number;
   monthly_cycles: number | null;
   allow_installments: boolean;
+  max_installments: number | null;
+  interest_free: boolean;
   emails: string[];
   max_paid: number | null;
   starts_at: string;

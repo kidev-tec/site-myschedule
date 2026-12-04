@@ -14,6 +14,8 @@ const link: PromoLink = {
   price_cents: 1990,
   monthly_cycles: 6,
   allow_installments: false,
+  max_installments: null,
+  interest_free: false,
   emails: ["a@b.com", "c@d.com"],
   max_paid: 10,
   starts_at: "2026-12-01T12:00:00.000Z",
@@ -44,7 +46,15 @@ describe("formulário", () => {
 
   it("cada opção só vai no plano dela", () => {
     const f = { ...linkForm(link), installments: true };
-    expect(linkBody(f).body).toMatchObject({ monthly_cycles: 6, allow_installments: false });
+    expect(linkBody({ ...f, maxInstallments: "6", interestFree: true }).body).toMatchObject({
+      monthly_cycles: 6,
+      allow_installments: false,
+      max_installments: null,
+      interest_free: false,
+    });
+    expect(
+      linkBody({ ...f, plan: "annual", maxInstallments: "6", interestFree: true }).body,
+    ).toMatchObject({ allow_installments: true, max_installments: 6, interest_free: true });
     expect(linkBody({ ...f, plan: "annual" }).body).toMatchObject({
       monthly_cycles: null,
       allow_installments: true,
