@@ -60,40 +60,59 @@ async function load() {
 	}
 }
 
+/** Chamado escolhido por último: resposta atrasada de outro é descartada. */
+let selectedId: string | null = null;
+
+async function fetchDetail(id: string) {
+	const found = await api.get<TicketDetail>(`/v1/admin/tickets/${id}`);
+	if (selectedId === id) detail.value = found;
+}
+
 async function open(t: AdminTicket) {
+	selectedId = t.id;
+	// some com o chamado anterior: não dá para responder no lugar errado
+	detail.value = null;
 	actionError.value = null;
 	reply.value = "";
 	detailLoading.value = true;
 	try {
-		detail.value = await api.get<TicketDetail>(`/v1/admin/tickets/${t.id}`);
+		await fetchDetail(t.id);
 	} catch (e) {
-		actionError.value =
-			e instanceof ApiError ? e.message : "Falha ao abrir chamado.";
+		if (selectedId === t.id) {
+			actionError.value =
+				e instanceof ApiError ? e.message : "Falha ao abrir chamado.";
+		}
 	} finally {
-		detailLoading.value = false;
+		if (selectedId === t.id) detailLoading.value = false;
 	}
 }
 function closeDetail() {
+	selectedId = null;
 	detail.value = null;
+	detailLoading.value = false;
 	actionError.value = null;
 }
 
 async function sendReply() {
 	if (!detail.value || reply.value.trim().length < 5 || sending.value) return;
+	const id = detail.value.id;
 	sending.value = true;
 	actionError.value = null;
 	try {
-		await api.post(`/v1/admin/tickets/${detail.value.id}/messages`, {
+		await api.post(`/v1/admin/tickets/${id}/messages`, {
 			body: reply.value.trim(),
 		});
-		reply.value = "";
-		detail.value = await api.get<TicketDetail>(
-			`/v1/admin/tickets/${detail.value.id}`,
-		);
+		// trocou de chamado enquanto enviava: não apaga o rascunho do novo
+		if (selectedId === id) {
+			reply.value = "";
+			await fetchDetail(id);
+		}
 		void load();
 	} catch (e) {
-		actionError.value =
-			e instanceof ApiError ? e.message : "Falha ao enviar resposta.";
+		if (selectedId === id) {
+			actionError.value =
+				e instanceof ApiError ? e.message : "Falha ao enviar resposta.";
+		}
 	} finally {
 		sending.value = false;
 	}
@@ -101,18 +120,19 @@ async function sendReply() {
 
 async function patchStatus(next: string) {
 	if (!detail.value) return;
+	const id = detail.value.id;
 	actionError.value = null;
 	try {
-		await api.patch(`/v1/admin/tickets/${detail.value.id}`, {
+		await api.patch(`/v1/admin/tickets/${id}`, {
 			status: next,
 		});
-		detail.value = await api.get<TicketDetail>(
-			`/v1/admin/tickets/${detail.value.id}`,
-		);
+		await fetchDetail(id);
 		void load();
 	} catch (e) {
-		actionError.value =
-			e instanceof ApiError ? e.message : "Falha ao mudar status.";
+		if (selectedId === id) {
+			actionError.value =
+				e instanceof ApiError ? e.message : "Falha ao mudar status.";
+		}
 	}
 }
 
@@ -206,6 +226,16 @@ onMounted(load);
 			:total="data.total"
 			@change="go"
 		/>
+
+		<div
+			v-if="!detail && detailLoading"
+			class="empty"
+		>Abrindo chamado…</div>
+		<div
+			v-else-if="!detail && actionError"
+			class="error"
+			role="alert"
+		>{{ actionError }}</div>
 
 		<aside
 			v-if="detail"
