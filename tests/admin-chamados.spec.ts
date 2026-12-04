@@ -52,6 +52,13 @@ describe("admin-chamados front (AC-6)", () => {
 		}
 	});
 
+	it("resposta atrasada de outro chamado não troca o que está aberto", () => {
+		const src = read("pages/admin/chamados.vue");
+		expect(src).toContain("if (selectedId === id) detail.value = found;");
+		// só fetchDetail escreve o detalhe carregado
+		expect(src.match(/detail\.value = (?!null)/g)).toHaveLength(1);
+	});
+
 	it("só oferece as transições que a API aceita", () => {
 		const offered = ["open", "in_progress", "resolved", "closed"].flatMap((s) =>
 			nextStatuses(s).map((t) => `${s}→${t.value}`),
