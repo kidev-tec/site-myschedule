@@ -42,7 +42,7 @@ const bodyHtml = renderLegalMarkdown(header.body)
           {{ header.date }}
         </p>
         <p class="legal-source">
-          Documento oficial do aplicativo AGENVA (versão de {{ site.legal.lastUpdated }}).
+          Documento oficial do aplicativo AGENVA (versão de {{ site.legal.termsUpdated }}).
         </p>
         <!-- Seguro por construção: todo texto é escapado em utils/legalMarkdown.ts -->
         <div v-html="bodyHtml" />

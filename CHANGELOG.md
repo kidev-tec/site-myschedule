@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.5.0] — 2026-12-04
+
+### Planos, promoções e links
+- Painel: **Planos e preços** (preços padrão, promoções, juros do parcelamento, vencimentos e histórico).
+- Painel: **Links de promoção** com plano, preço, parcelas, limite, e-mails e ligar/desligar.
+- Painel: chamados e nome do dono do estabelecimento.
+- Site: preços lidos do painel (`GET /v1/plans`); nenhum valor fixo no HTML.
+- Site: página `/promo/CODIGO` e arquivos `.well-known` para o link abrir o app.
+- Termos de Uso §7: planos mensal e anual, atraso e cancelamento (04/12/2026).
+
 ## [0.4.1] — 2026-12-03
 
 ### Correções e refinamentos do painel administrativo

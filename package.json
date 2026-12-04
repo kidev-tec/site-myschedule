@@ -1,6 +1,6 @@
 {
   "name": "agenva-site",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "AGENVA \u2014 landing page do app de agenda de atendimentos (SSG 100% est\u00e1tico)",
   "private": true,
   "type": "module",

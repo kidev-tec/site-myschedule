@@ -73,7 +73,7 @@ describe('AC2 — páginas LGPD', () => {
   it('termos contém título, data e seções migradas', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('01/12/2026')
+    expect(html).toContain('04/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
   })

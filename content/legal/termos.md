@@ -1,6 +1,6 @@
 **Termos de Uso — AGENVA**
 
-*Última atualização: 01/12/2026*
+*Última atualização: 04/12/2026*
 
 ## 1. O que é o app
 
