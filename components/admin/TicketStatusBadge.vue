@@ -14,10 +14,10 @@ const label = () => LABELS[props.status] ?? props.status;
 </script>
 
 <template>
-	<span
-		class="badge"
-		:data-status="status"
-	>{{ label() }}</span>
+  <span
+    class="badge"
+    :data-status="status"
+  >{{ label() }}</span>
 </template>
 
 <style scoped>
