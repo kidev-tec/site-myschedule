@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { areaOf } from "../lib/api";
 import { describe, expect, it } from "vitest";
 import {
   annualPayNote,
@@ -122,9 +123,12 @@ describe("confirmação do pagamento", () => {
 
   it("sem plano em dia não confirma", () => {
     const now = { ...base, payments: [paid("p9")] };
-    expect(newPaymentSeen(null, { ...now, status: "incomplete" })).toBe(false);
-    expect(newPaymentSeen(null, { ...now, overdue: true })).toBe(false);
-    expect(newPaymentSeen(null, now)).toBe(true);
+    const none = paidMark({ ...base, status: "incomplete", paid_until: null });
+    expect(newPaymentSeen(none, { ...now, status: "incomplete" })).toBe(false);
+    expect(newPaymentSeen(none, { ...now, overdue: true })).toBe(false);
+    expect(newPaymentSeen(none, now)).toBe(true);
+    // sem retrato (consulta falhou): nunca confirma
+    expect(newPaymentSeen(null, now)).toBe(false);
   });
 });
 
@@ -139,6 +143,15 @@ describe("conta", () => {
     expect(authError("auth/account-exists-with-different-credential")).toMatch(/outro jeito/);
     expect(authError("auth/unauthorized-domain")).toMatch(/WhatsApp/);
     expect(authError("x")).toMatch(/internet/);
+  });
+
+  it("cada chamada usa o login da sua área", () => {
+    expect(areaOf("/v1/admin/tenants")).toBe("admin");
+    expect(areaOf("/v1/admin/billing/links")).toBe("admin");
+    expect(areaOf("/v1/auth/sync")).toBe("customer");
+    expect(areaOf("/v1/billing/checkout")).toBe("customer");
+    expect(read("stores/customer.ts")).toMatch(/\}, "customer"\)/);
+    expect(read("stores/auth.ts")).toMatch(/\}, "admin"\)/);
   });
 
   it("a conta do site não passa pela lista de administradores", () => {
