@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.2] — 2026-12-04
+
+### Botão Voltar nas páginas legais
+- `/privacidade` e `/termos`: botão "← Voltar" só para quem chegou clicando no próprio site. Quem abre o endereço direto (como o app) não vê o botão.
+
 ## [0.6.1] — 2026-12-04
 
 ### Privacidade e termos abertos pelo app
