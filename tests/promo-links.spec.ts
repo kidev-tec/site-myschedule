@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { linkBody, linkForm, promoAppUrl, promoCode, promoUrl } from "../lib/promo-links";
+import { linkBody, linkForm, promoCode, promoUrl } from "../lib/promo-links";
 import type { PromoLink } from "../lib/types-admin";
 
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
@@ -34,7 +34,6 @@ describe("endereços", () => {
       expect(promoCode(bad)).toBeNull();
     }
     expect(promoUrl("https://agenva.app.br", link.code)).toBe("https://agenva.app.br/promo/K7M2QX9P");
-    expect(promoAppUrl(link.code)).toBe("agenva://app/promo/K7M2QX9P");
   });
 });
 
@@ -77,16 +76,18 @@ describe("formulário", () => {
   });
 });
 
-describe("abrir o app", () => {
-  it("Android e iPhone autorizam o app certo no endereço /promo", () => {
-    const android = JSON.parse(read("public/.well-known/assetlinks.json"));
-    expect(android[0].target.package_name).toBe("com.minhaagenda.minha_agenda_app");
-    expect(android[0].target.sha256_cert_fingerprints[0]).toMatch(/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+describe("link de promoção pago no site", () => {
+  it("o iPhone não abre o app no /promo (o app das lojas não vende)", () => {
     const ios = JSON.parse(read("public/.well-known/apple-app-site-association"));
-    expect(ios.applinks.details[0]).toEqual({
-      appIDs: ["QN5U3D5244.com.minhaagenda.minhaAgendaApp"],
-      components: [{ "/": "/promo/*" }],
-    });
+    expect(ios.applinks.details).toEqual([]);
+  });
+
+  it("a página entra na conta e paga aqui, sem mandar para o app", () => {
+    const src = read("pages/promo/[code].vue");
+    expect(src).toContain("AccountAuthForm");
+    expect(src).toContain("AccountCheckoutButton");
+    expect(src).toContain("/v1/billing/promo-links/");
+    expect(src).not.toMatch(/agenva:\/\/|Abrir no app/);
   });
 
   it("painel protegido e no menu; sem confirmação do sistema", () => {
