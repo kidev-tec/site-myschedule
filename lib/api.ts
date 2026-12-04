@@ -41,7 +41,8 @@ async function request<T>(
     throw new ApiError(
       res.status,
       (body.error as string) ?? `erro ${res.status}`,
-      (body.error as string) ?? null,
+      // ex.: "price_changed" no pagamento; sem code, repete o erro
+      (body.code as string) ?? (body.error as string) ?? null,
     );
   }
   return body as T;

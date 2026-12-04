@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * /admin/planos — preços padrão, promoções, juros do parcelamento e
- * vencimentos. O que está aqui é o que o app mostra e cobra.
+ * vencimentos. O que está aqui é o que o site mostra e cobra.
  */
 import { computed, nextTick, onMounted, reactive, ref, watch } from "vue";
 import { api, ApiError } from "~/lib/api";
@@ -245,7 +245,7 @@ onMounted(load);
   <section class="page">
     <h1>Planos e preços</h1>
     <p class="muted">
-      O app mostra e cobra o que está aqui. Quem já assinou mantém o preço contratado.
+      O site mostra e cobra o que está aqui. Quem já assinou mantém o preço contratado.
     </p>
 
     <p
@@ -380,7 +380,7 @@ onMounted(load);
               maxlength="80"
             >
           </label>
-          <label>Mensagem que aparece no app ({{ form.message.length }}/120)
+          <label>Mensagem que aparece no site ({{ form.message.length }}/120)
             <input
               v-model="form.message"
               required

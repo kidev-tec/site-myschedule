@@ -80,9 +80,16 @@ export type SubscriberListItem = {
   business_id: string;
   business_name: string;
   owner_email: string | null;
-  platform: string;
-  external_id: string;
+  plan: "monthly" | "annual" | null;
+  /** situação que vale agora (active, past_due, canceled…) */
   status: string;
+  /** cancelada pela pessoa; pode seguir "active" até o fim do pago */
+  canceled: boolean;
+  price_cents: number | null;
+  installments: number | null;
+  platform: string;
+  external_id: string | null;
+  /** até quando vale o que foi pago */
   expires_at: string | null;
 };
 

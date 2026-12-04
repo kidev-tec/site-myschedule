@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.6.0] — 2026-12-04
+
+### Assinatura feita no site (app nas lojas sem compra)
+- **Minha assinatura** (`/assinatura`): entrar ou criar a conta (e-mail e senha ou Google), escolher mensal ou anual com parcelas, pagar, pagar mensalidade atrasada, cancelar e ver os pagamentos.
+- Link de promoção (`/promo/CODIGO`) pago no próprio site; o iPhone não abre mais o app nesse endereço.
+- Página inicial: botão "Assinar agora" na seção de preços e menu "Minha assinatura".
+- Painel: **Assinantes** lista quem pagou pelo modelo novo (plano, situação, preço, validade, id no Asaas).
+- Painel: textos de preços e links falam do site, não do app.
+
 ## [0.5.0] — 2026-12-04
 
 ### Planos, promoções e links

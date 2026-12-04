@@ -10,6 +10,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (import.meta.server) return;
   const auth = useAuthStore();
   await auth.ensureInit();
+  auth.useToken();
   if (to.path !== "/admin/login" && !auth.isLoggedIn) {
     return navigateTo("/admin/login");
   }

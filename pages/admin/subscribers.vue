@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { api, ApiError } from "~/lib/api";
+import { subscriberPlan, subscriberSituation } from "~/lib/subscribers";
 import type { SubscribersPage } from "~/lib/types-admin";
 import PaginationControl from "~/components/admin/PaginationControl.vue";
 
@@ -50,9 +51,8 @@ function fmt(iso: string | null) {
 
 const statusColor: Record<string, string> = {
   active: "ok",
-  trial: "warn",
   past_due: "bad",
-  canceled: "bad",
+  canceled: "warn",
 };
 </script>
 
@@ -60,12 +60,12 @@ const statusColor: Record<string, string> = {
   <section>
     <h1>Assinantes</h1>
     <p class="sub">
-      Assinaturas por estabelecimento — status, provedor de cobrança e validade.
+      Quem já pagou o AGENVA: plano, situação, preço contratado e até quando vale.
     </p>
     <div class="filters">
       <input
         v-model="q"
-        placeholder="Buscar por estabelecimento ou id de cobrança…"
+        placeholder="Buscar por estabelecimento, e-mail ou id do Asaas…"
         @input="onSearch"
       >
       <select
@@ -73,16 +73,13 @@ const statusColor: Record<string, string> = {
         @change="page = 1; load()"
       >
         <option value="">
-          Todos os status
+          Todas as situações
         </option>
         <option value="active">
-          Ativas
-        </option>
-        <option value="trial">
-          Trial
+          Em dia
         </option>
         <option value="past_due">
-          Past due
+          Vencidas
         </option>
         <option value="canceled">
           Canceladas
@@ -117,7 +114,7 @@ const statusColor: Record<string, string> = {
     <table v-else-if="data">
       <thead>
         <tr>
-          <th>Estabelecimento</th><th>Contato</th><th>Status</th><th>Provedor</th><th>Expira</th>
+          <th>Estabelecimento</th><th>Contato</th><th>Plano</th><th>Situação</th><th>Vale até</th><th>Id no Asaas</th>
         </tr>
       </thead>
       <tbody>
@@ -125,14 +122,21 @@ const statusColor: Record<string, string> = {
           v-for="s in data.items"
           :key="s.id"
         >
-          <td>{{ s.business_name }}</td>
+          <td>
+            <NuxtLink :to="`/admin/tenants/${s.business_id}`">
+              {{ s.business_name }}
+            </NuxtLink>
+          </td>
           <td>{{ s.owner_email ?? "—" }}</td>
-          <td><span
-            class="badge"
-            :class="statusColor[s.status] ?? ''"
-          >{{ s.status }}</span></td>
-          <td>{{ s.platform }}</td>
+          <td>{{ subscriberPlan(s) }}</td>
+          <td>
+            <span
+              class="badge"
+              :class="statusColor[s.canceled ? 'canceled' : s.status] ?? ''"
+            >{{ subscriberSituation(s) }}</span>
+          </td>
           <td>{{ fmt(s.expires_at) }}</td>
+          <td><small>{{ s.external_id ?? "—" }}</small></td>
         </tr>
       </tbody>
     </table>
