@@ -110,14 +110,17 @@ describe('AC4 — SEO estático', () => {
   })
 })
 
-describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SPEC v1.0.0)', () => {
+describe('Gates ADR-S05 + ADR-R9 — trial público de 7 dias (SPEC-retenção v1.0.0)', () => {
   const pages = ['index.html', 'termos/index.html', 'privacidade/index.html']
 
-  it('G-T1 zero trial público nos 3 HTMLs (R1)', () => {
+  it('G-T1 trial público é só o de 7 dias; 15 dias não existe (ADR-R9)', () => {
     for (const p of pages) {
       const html = readOut(p)
-      expect(html.match(/15 dias|teste gr[áa]tis|gr[áa]tis|per[íi]odo de teste|trial/i), `trial em ${p}`).toBeNull()
+      expect(html.match(/15 dias|per[íi]odo de teste de \d+/i), `trial antigo em ${p}`).toBeNull()
     }
+    const home = readOut('index.html')
+    // hero + pricing: fonte é TRIAL_DAYS=7 da API
+    expect(home.match(/Teste gr[áa]tis por 7 dias/g)?.length).toBeGreaterThanOrEqual(2)
   })
 
   it('G-T2 preço nunca fica fixo no HTML (vem do painel)', () => {
@@ -139,7 +142,8 @@ describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SP
 
   it('G-T5 JSON-LD: FAQPage sem trial; MobileApplication sem preço fixo', () => {
     const html = readOut('index.html')
-    const faqLd = html.slice(html.indexOf('"@type":"FAQPage"'))
+    const start = html.indexOf('"@type":"FAQPage"')
+    const faqLd = start === -1 ? '' : html.slice(start, html.indexOf('</script>', start))
     expect(faqLd.match(/15 dias|teste gr[áa]tis|per[íi]odo de teste|trial/i)).toBeNull()
     expect(html).toContain('"@type":"MobileApplication"')
   })
