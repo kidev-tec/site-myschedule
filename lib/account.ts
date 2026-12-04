@@ -117,6 +117,8 @@ export function paidMark(s: PaidState): string {
  * renovando não pode ver "confirmado" antes de pagar.
  */
 export function newPaymentSeen(before: string | null, now: PaidState): boolean {
+  // sem retrato não dá para saber o que é novo: nunca confirma
+  if (before === null) return false;
   return now.status === "active" && !now.overdue && paidMark(now) !== before;
 }
 

@@ -35,6 +35,8 @@ async function load() {
   if (!code || !customer.isLoggedIn) return
   error.value = null
   try {
+    // retrato do que já estava pago, antes de qualquer cobrança nova
+    before.value = paidMark(await api.get<Subscription>('/v1/billing/subscription'))
     offer.value = await api.get<PromoOffer>(`/v1/billing/promo-links/${code}`)
     if (!offer.value.installments.some((i) => i.count === count.value)) count.value = 1
   } catch (e) {
@@ -43,13 +45,8 @@ async function load() {
   }
 }
 
-async function onOpened() {
+function onOpened() {
   opened.value = true
-  try {
-    before.value = paidMark(await api.get<Subscription>('/v1/billing/subscription'))
-  } catch {
-    before.value = null
-  }
 }
 
 async function checkPaid(silent = false) {
