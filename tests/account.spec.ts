@@ -181,6 +181,13 @@ describe("privacidade e termos (abertos pelo app)", () => {
     expect(read(p)).not.toMatch(/NuxtLink|<a\b|href/);
   });
 
+  it("botão Voltar só para quem veio clicando no site", () => {
+    const src = read("components/LegalHeader.vue");
+    expect(src).toMatch(/v-if="cameFromSite"/);
+    expect(src).toMatch(/history\.state\?\.back/);
+    expect(src).toContain("router.back()");
+  });
+
   it("os termos não mandam pagar no app nem citam a página de assinatura", () => {
     const md = read("content/legal/termos.md");
     expect(md).not.toMatch(/no app antes|Minha\s+assinatura|agenva\.app\.br/);
