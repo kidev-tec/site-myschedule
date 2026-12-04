@@ -193,6 +193,8 @@ export const site = {
 
   legal: {
     lastUpdated: '01/12/2026',
+    // Termos mudam em data própria (a privacidade não mudou)
+    termsUpdated: '04/12/2026',
     privacyPath: '/privacidade',
     termsPath: '/termos',
   },
