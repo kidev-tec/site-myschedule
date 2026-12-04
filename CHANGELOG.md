@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.0] — 2026-12-04
+
+### Painel: dashboard de KPIs de negócio (/admin)
+- **/admin** vira o dashboard: MRR, MRR em risco/inadimplência, churn 30d, ativos vs trial/piloto/incompletos, LTV estimado, funil (30d/acumulado), coortes de retenção, uso por tenant com risco de churn, KPIs de chamados, rankings de planos e super users.
+- **CSV por bloco** em Excel pt-BR (BOM UTF-8, `;`, decimal vírgula); células iniciadas em `= + - @` neutralizadas contra injeção.
+- Lista de estabelecimentos muda para **/admin/tenants**; menu: "Visão geral" + "Estabelecimentos".
+- Consome `GET /v1/admin/metrics` da API (PR kidev-tec/api-myschedule#109 — merge em conjunto).
+- SPEC-metrics-dashboard v1.0.0 FROZEN; revisão independente + re-review aprovadas; 150 testes, typecheck e lint 0, CI verde.
+
 ## [0.6.2] — 2026-12-04
 
 ### Botão Voltar nas páginas legais
