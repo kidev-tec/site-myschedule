@@ -3,8 +3,12 @@
  * BOM UTF-8, `;` como separador, decimal vírgula. Zero endpoint novo.
  */
 
-const esc = (v: string) =>
-	/[;"\n\r]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v;
+// SEC-1: células iniciando com = + - @ viram fórmula no Excel/LibreOffice —
+// prefixo ' neutraliza (OWASP CSV injection). Escapa ; aspas e quebras.
+const esc = (v: string) => {
+	const safe = /^[=+\-@]/.test(v) ? `'${v}` : v;
+	return /[;"\n\r]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+};
 
 const cell = (v: string | number | null | undefined) => {
 	if (v === null || v === undefined) return "";

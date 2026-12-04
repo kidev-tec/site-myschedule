@@ -18,6 +18,16 @@ describe("toCsv", () => {
 		);
 	});
 
+	it("SEC-1: células = + - @ ganham prefixo ' (CSV injection)", () => {
+		for (const danger of ["=1+1", "+2", "-3", "@cmd"]) {
+			expect(toCsv(["a"], [[danger]])).toBe(`a\r\n'${danger}`);
+		}
+		// combina com escape de ; (prefere prefixar ANTES de citar)
+		expect(toCsv(["a"], [["=SOMA(1;2)"]])).toBe('a\r\n"\'=SOMA(1;2)"');
+		// valor comum inalterado
+		expect(toCsv(["a"], [["ok"]])).toBe("a\r\nok");
+	});
+
 	it("null/undefined viram vazio; quebra de linha escapada", () => {
 		expect(toCsv(["a", "b"], [[null, "linha1\nlinha2"]])).toBe(
 			"a;b\r\n;\"linha1\nlinha2\"",
