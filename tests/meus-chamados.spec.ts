@@ -10,6 +10,7 @@ import {
   type MyTicket,
   type MyTicketDetail,
   replyNote,
+  resolvedHint,
   subjectError,
   bodyError,
 } from "../lib/tickets";
@@ -114,6 +115,26 @@ describe("meus chamados — regras do assinante (RF-03)", () => {
     expect(replyNote("resolved", true)).toBe(
       "Este chamado está resolvido. Sua resposta o reabre.",
     );
+  });
+
+  it("página não esconde o form em resolved (F1): gating só p/ closed + hint informativo", () => {
+    const src = read("pages/conta/chamados.vue");
+    // a página NÃO passa o 2º arg que bloqueava resolved
+    expect(src).toContain("replyNote(detail.value.status)");
+    expect(src).not.toContain(
+      "replyNote(detail.value.status, detail.value.status === 'resolved')",
+    );
+    // aviso de resolved aparece JUNTO ao form (hint), não no lugar
+    expect(src).toContain("resolvedHint(detail.value.status)");
+    expect(src).toMatch(/v-if="hint\(\)"[\s\S]{0,220}v-if="!note\(\)"/);
+  });
+
+  it("resolvedHint: aviso só em resolved", () => {
+    expect(resolvedHint("resolved")).toBe(
+      "Este chamado está resolvido. Sua resposta o reabre.",
+    );
+    expect(resolvedHint("open")).toBeNull();
+    expect(resolvedHint("closed")).toBeNull();
   });
 });
 

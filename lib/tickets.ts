@@ -63,3 +63,12 @@ export function replyNote(status: string, resolved = false): string | null {
   if (resolved) return "Este chamado está resolvido. Sua resposta o reabre.";
   return null;
 }
+
+/**
+ * Aviso informativo exibido JUNTO ao form de resposta (não no lugar):
+ * resolved pode ser respondido — a API reabre o chamado.
+ */
+export function resolvedHint(status: string): string | null {
+  if (status === "resolved") return "Este chamado está resolvido. Sua resposta o reabre.";
+  return null;
+}

@@ -6,7 +6,7 @@
  */
 import { onMounted, ref } from 'vue'
 import { api, ApiError } from '~/lib/api'
-import { bodyError, subjectError, replyNote, type MyTicket, type MyTicketDetail, type MyTicketsPage } from '~/lib/tickets'
+import { bodyError, subjectError, replyNote, resolvedHint, type MyTicket, type MyTicketDetail, type MyTicketsPage } from '~/lib/tickets'
 import { useCustomerStore } from '~/stores/customer'
 
 definePageMeta({ ssr: false })
@@ -32,7 +32,8 @@ const reply = ref('')
 const sending = ref(false)
 const actionError = ref<string | null>(null)
 
-const note = () => (detail.value ? replyNote(detail.value.status, detail.value.status === 'resolved') : null)
+const note = () => (detail.value ? replyNote(detail.value.status) : null)
+const hint = () => (detail.value ? resolvedHint(detail.value.status) : null)
 
 async function load() {
   if (!customer.isLoggedIn) return
@@ -351,6 +352,14 @@ function fmt(iso: string | null) {
               >{{ fmt(m.created_at) }}</time>
             </li>
           </ol>
+
+          <p
+            v-if="hint()"
+            class="mt-4 text-sm text-agenva-navy/70"
+            role="note"
+          >
+            {{ hint() }}
+          </p>
 
           <form
             v-if="!note()"
