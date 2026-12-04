@@ -20,10 +20,11 @@ export const site = {
   },
 
   nav: [
-    { href: '#como-funciona', label: 'Como funciona' },
-    { href: '#funcionalidades', label: 'Funcionalidades' },
-    { href: '#precos', label: 'Preços' },
-    { href: '#faq', label: 'FAQ' },
+    { href: '/#como-funciona', label: 'Como funciona' },
+    { href: '/#funcionalidades', label: 'Funcionalidades' },
+    { href: '/#precos', label: 'Preços' },
+    { href: '/#faq', label: 'FAQ' },
+    { href: '/assinatura', label: 'Minha assinatura' },
   ],
 
   // Copy do hero CONGELADA (PLAN §Copy do hero congelada)
@@ -143,7 +144,8 @@ export const site = {
     // Valores vêm do painel (GET /v1/plans) — nada de preço fixo aqui.
     heading: 'Planos e preços',
     loading: 'Planos mensal e anual. Carregando preços…',
-    unavailable: 'Planos mensal e anual. Veja os preços atuais no app.',
+    unavailable: 'Planos mensal e anual. Veja os preços atuais em Minha assinatura.',
+    cta: 'Assinar agora',
   },
 
   faq: [
@@ -160,12 +162,12 @@ export const site = {
     {
       question: 'Preciso pagar para usar?',
       answer:
-        'Sim. Para criar e editar agendamentos é necessária uma assinatura ativa, no plano mensal ou anual. Os preços atuais estão na seção Preços e no app. Você pode cancelar quando quiser; seus dados permanecem acessíveis em modo somente leitura.',
+        'Sim. Para criar e editar agendamentos é necessária uma assinatura ativa, no plano mensal ou anual. Os preços atuais estão na seção Preços, e a assinatura é feita aqui no site, em Minha assinatura. Você pode cancelar quando quiser; seus dados permanecem acessíveis em modo somente leitura.',
     },
     {
       question: 'Posso cancelar quando quiser?',
       answer:
-        'Sim. No plano mensal, você cancela no app e usa até o fim do período já pago. O plano anual não renova sozinho. Os seus dados permanecem acessíveis em modo somente leitura depois disso.',
+        'Sim. No plano mensal, você cancela aqui no site, em Minha assinatura, e usa até o fim do período já pago. O plano anual não renova sozinho. Os seus dados permanecem acessíveis em modo somente leitura depois disso.',
     },
     {
       question: 'O que acontece com meus dados e os dos meus clientes?',

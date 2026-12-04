@@ -73,6 +73,13 @@ onMounted(async () => {
           </p>
         </div>
       </div>
+      <NuxtLink
+        v-if="plans"
+        to="/assinatura"
+        class="mt-8 inline-block w-full rounded-xl bg-agenva-blue px-8 py-4 text-lg font-bold text-white hover:bg-agenva-navy sm:w-auto"
+      >
+        {{ site.pricing.cta }}
+      </NuxtLink>
       <p
         v-else
         class="mt-8 text-agenva-navy/75"

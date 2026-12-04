@@ -13,9 +13,6 @@ export function promoCode(raw: unknown): string | null {
 export const promoUrl = (siteUrl: string, code: string) =>
   `${siteUrl}/promo/${code}`;
 
-/** Abre o app mesmo quando o endereço https não abriu sozinho. */
-export const promoAppUrl = (code: string) => `agenva://app/promo/${code}`;
-
 export const LINK_LABEL = {
   active: "Ativo",
   scheduled: "Agendado",

@@ -118,7 +118,7 @@ onMounted(load);
   <section class="page">
     <h1>Links de promoção</h1>
     <p class="muted">
-      Cada link tem um plano e um preço só dele. Quem toca no link vê essa oferta no app.
+      Cada link tem um plano e um preço só dele. Quem abre o link vê essa oferta no site e assina por lá.
     </p>
 
     <p
@@ -310,7 +310,7 @@ onMounted(load);
         {{ l.emails.length ? `${l.emails.length} e-mail(s) autorizado(s)` : "qualquer pessoa com o link" }}
       </p>
       <p>
-        Abriram no app: <strong>{{ l.opened }}</strong> ·
+        Abriram o link: <strong>{{ l.opened }}</strong> ·
         Foram pagar: <strong>{{ l.checkout }}</strong> ·
         Pagaram: <strong>{{ l.paid }}{{ l.max_paid ? ` de ${l.max_paid}` : "" }}</strong>
       </p>

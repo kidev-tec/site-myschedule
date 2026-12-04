@@ -35,6 +35,13 @@ export const useAuthStore = defineStore("auth", {
     isLoggedIn: (s) => s.email !== null && !s.forbidden,
   },
   actions: {
+    /** As chamadas à API passam a usar o login do painel (não o do cliente). */
+    useToken() {
+      setTokenGetter(async () => {
+        const u = getFirebaseAuth()?.currentUser;
+        return u ? getIdTokenResult(u) : null;
+      });
+    },
     /** Idempotente: retorna a mesma promise enquanto a sessão reidrata. */
     ensureInit(): Promise<void> {
       if (!initPromise) initPromise = this.init();
@@ -46,10 +53,7 @@ export const useAuthStore = defineStore("auth", {
         this.error = "Firebase não configurado.";
         return;
       }
-      setTokenGetter(async () => {
-        const u = auth.currentUser;
-        return u ? getIdTokenResult(u) : null;
-      });
+      this.useToken();
       setPersistence(auth, browserLocalPersistence).catch(() => {});
       return new Promise<void>((resolve) => {
         onAuthStateChanged(auth, async (user) => {
@@ -69,6 +73,7 @@ export const useAuthStore = defineStore("auth", {
             return;
           }
           // autoridade final: API valida role platform_admin no banco
+          this.useToken();
           try {
             await api.get("/v1/admin/tenants?page_size=1");
             this.forbidden = false;

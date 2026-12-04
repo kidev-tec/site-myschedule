@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-async function middleware(auth: { isLoggedIn: boolean; ensureInit: () => Promise<void> }) {
+async function middleware(input: { isLoggedIn: boolean; ensureInit: () => Promise<void> }) {
+  // o painel volta a usar o próprio login nas chamadas à API
+  const auth = Object.assign(input, { useToken: vi.fn() })
   vi.resetModules()
   const navigateTo = vi.fn((path: string) => path)
   vi.stubGlobal('defineNuxtRouteMiddleware', (guard: unknown) => guard)
@@ -15,7 +17,7 @@ afterEach(() => vi.unstubAllGlobals())
 describe('guard admin durante restauração de sessão', () => {
   it('espera a sessão restaurar antes de decidir o redirecionamento', async () => {
     let restore!: () => void
-    const auth = { isLoggedIn: false, ensureInit: () => new Promise<void>((resolve) => { restore = resolve }) }
+    const auth: { isLoggedIn: boolean; ensureInit: () => Promise<void> } = { isLoggedIn: false, ensureInit: () => new Promise<void>((resolve) => { restore = resolve }) }
     const { guard, navigateTo } = await middleware(auth)
     const pending = guard({ path: '/admin/users' } as never, {} as never)
     expect(navigateTo).not.toHaveBeenCalled()
