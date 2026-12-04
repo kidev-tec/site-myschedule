@@ -5,7 +5,7 @@
  * link vale para a conta é a API.
  */
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { annualPayNote, brDay, type PromoOffer } from '~/lib/account'
+import { annualPayNote, brDay, newPaymentSeen, paidMark, type PromoOffer, type Subscription } from '~/lib/account'
 import { api, ApiError } from '~/lib/api'
 import { money } from '~/lib/billing'
 import { site } from '~/data/site'
@@ -28,6 +28,8 @@ const count = ref(1)
 const opened = ref(false)
 const paid = ref(false)
 const message = ref<string | null>(null)
+/** o que já estava pago quando a cobrança foi aberta */
+const before = ref<string | null>(null)
 
 async function load() {
   if (!code || !customer.isLoggedIn) return
@@ -41,10 +43,19 @@ async function load() {
   }
 }
 
+async function onOpened() {
+  opened.value = true
+  try {
+    before.value = paidMark(await api.get<Subscription>('/v1/billing/subscription'))
+  } catch {
+    before.value = null
+  }
+}
+
 async function checkPaid(silent = false) {
   try {
-    const s = await api.get<{ status: string, overdue: boolean }>('/v1/billing/subscription')
-    if (s.status === 'active' && !s.overdue) {
+    const s = await api.get<Subscription>('/v1/billing/subscription')
+    if (newPaymentSeen(before.value, s)) {
       paid.value = true
       return
     }
@@ -59,6 +70,7 @@ const onFocus = () => {
 }
 onMounted(async () => {
   await customer.ensureInit()
+  customer.useToken()
   ready.value = true
   await load()
   window.addEventListener('focus', onFocus)
@@ -232,7 +244,7 @@ const order = computed(() => ({
                 <AccountCheckoutButton
                   :order="order"
                   label="Assinar com esta promoção"
-                  @opened="opened = true"
+                  @opened="onOpened"
                   @price-changed="load"
                 />
               </div>

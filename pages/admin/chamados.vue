@@ -148,168 +148,202 @@ onMounted(load);
 </script>
 
 <template>
-	<section>
-		<h1>Chamados</h1>
+  <section>
+    <h1>Chamados</h1>
 
-		<div
-			v-if="error"
-			class="error"
-			role="alert"
-		>{{ error }}</div>
+    <div
+      v-if="error"
+      class="error"
+      role="alert"
+    >
+      {{ error }}
+    </div>
 
-		<div class="filters">
-			<input
-				v-model="q"
-				placeholder="Buscar por assunto, protocolo ou estabelecimento…"
-				@input="onSearch"
-			>
-			<select
-				v-model="status"
-				@change="page = 1; load()"
-			>
-				<option value="">Todos os status</option>
-				<option value="open">Aberto</option>
-				<option value="in_progress">Em atendimento</option>
-				<option value="resolved">Resolvido</option>
-				<option value="closed">Encerrado</option>
-			</select>
-		</div>
+    <div class="filters">
+      <input
+        v-model="q"
+        placeholder="Buscar por assunto, protocolo ou estabelecimento…"
+        @input="onSearch"
+      >
+      <select
+        v-model="status"
+        @change="page = 1; load()"
+      >
+        <option value="">
+          Todos os status
+        </option>
+        <option value="open">
+          Aberto
+        </option>
+        <option value="in_progress">
+          Em atendimento
+        </option>
+        <option value="resolved">
+          Resolvido
+        </option>
+        <option value="closed">
+          Encerrado
+        </option>
+      </select>
+    </div>
 
-		<div
-			v-if="loading && !data"
-			class="empty"
-		>Carregando…</div>
-		<div
-			v-else-if="data && data.items.length === 0"
-			class="empty"
-		>Nenhum chamado encontrado.</div>
+    <div
+      v-if="loading && !data"
+      class="empty"
+    >
+      Carregando…
+    </div>
+    <div
+      v-else-if="data && data.items.length === 0"
+      class="empty"
+    >
+      Nenhum chamado encontrado.
+    </div>
 
-		<table
-			v-else-if="data"
-			class="list"
-		>
-			<thead>
-				<tr>
-					<th>Protocolo</th>
-					<th>Assunto</th>
-					<th>Estabelecimento</th>
-					<th>Status</th>
-					<th>Atualizado</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr
-					v-for="t in data.items"
-					:key="t.id"
-					:class="{ sel: detail && detail.id === t.id }"
-				>
-					<td>
-						<button
-							type="button"
-							class="proto"
-							:title="'Abrir chamado ' + t.protocol"
-							@click="open(t)"
-						>{{ t.protocol }}</button>
-					</td>
-					<td>{{ t.subject }}</td>
-					<td>{{ t.business_name }}</td>
-					<td><TicketStatusBadge :status="t.status" /></td>
-					<td>{{ fmt(t.updated_at) }}</td>
-				</tr>
-			</tbody>
-		</table>
+    <table
+      v-else-if="data"
+      class="list"
+    >
+      <thead>
+        <tr>
+          <th>Protocolo</th>
+          <th>Assunto</th>
+          <th>Estabelecimento</th>
+          <th>Status</th>
+          <th>Atualizado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="t in data.items"
+          :key="t.id"
+          :class="{ sel: detail && detail.id === t.id }"
+        >
+          <td>
+            <button
+              type="button"
+              class="proto"
+              :title="'Abrir chamado ' + t.protocol"
+              @click="open(t)"
+            >
+              {{ t.protocol }}
+            </button>
+          </td>
+          <td>{{ t.subject }}</td>
+          <td>{{ t.business_name }}</td>
+          <td><TicketStatusBadge :status="t.status" /></td>
+          <td>{{ fmt(t.updated_at) }}</td>
+        </tr>
+      </tbody>
+    </table>
 
-		<PaginationControl
-			v-if="data && data.total > pageSize"
-			:page="data.page"
-			:page-size="data.page_size"
-			:total="data.total"
-			@change="go"
-		/>
+    <PaginationControl
+      v-if="data && data.total > pageSize"
+      :page="data.page"
+      :page-size="data.page_size"
+      :total="data.total"
+      @change="go"
+    />
 
-		<div
-			v-if="!detail && detailLoading"
-			class="empty"
-		>Abrindo chamado…</div>
-		<div
-			v-else-if="!detail && actionError"
-			class="error"
-			role="alert"
-		>{{ actionError }}</div>
+    <div
+      v-if="!detail && detailLoading"
+      class="empty"
+    >
+      Abrindo chamado…
+    </div>
+    <div
+      v-else-if="!detail && actionError"
+      class="error"
+      role="alert"
+    >
+      {{ actionError }}
+    </div>
 
-		<aside
-			v-if="detail"
-			class="detail"
-			aria-label="Detalhe do chamado"
-		>
-			<header class="dhead">
-				<div>
-					<strong>{{ detail.subject }}</strong>
-					<span class="proto">{{ detail.protocol }}</span>
-					<TicketStatusBadge :status="detail.status" />
-				</div>
-				<button
-					type="button"
-					class="fechar"
-					title="Fechar detalhe"
-					@click="closeDetail"
-				>×</button>
-			</header>
+    <aside
+      v-if="detail"
+      class="detail"
+      aria-label="Detalhe do chamado"
+    >
+      <header class="dhead">
+        <div>
+          <strong>{{ detail.subject }}</strong>
+          <span class="proto">{{ detail.protocol }}</span>
+          <TicketStatusBadge :status="detail.status" />
+        </div>
+        <button
+          type="button"
+          class="fechar"
+          title="Fechar detalhe"
+          @click="closeDetail"
+        >
+          ×
+        </button>
+      </header>
 
-			<div
-			v-if="detailLoading"
-			class="empty"
-			>Carregando thread…</div>
-			<ol class="thread">
-				<li
-					v-for="m in detail.thread"
-					:key="m.id"
-					:class="m.author_role"
-				>
-					<span class="who">{{ m.author_role === "staff" ? "Suporte" : "Assinante" }}</span>
-					<p>{{ m.body }}</p>
-					<time :datetime="m.created_at">{{ fmt(m.created_at) }}</time>
-				</li>
-			</ol>
+      <div
+        v-if="detailLoading"
+        class="empty"
+      >
+        Carregando thread…
+      </div>
+      <ol class="thread">
+        <li
+          v-for="m in detail.thread"
+          :key="m.id"
+          :class="m.author_role"
+        >
+          <span class="who">{{ m.author_role === "staff" ? "Suporte" : "Assinante" }}</span>
+          <p>{{ m.body }}</p>
+          <time :datetime="m.created_at">{{ fmt(m.created_at) }}</time>
+        </li>
+      </ol>
 
-			<div
-				v-if="canReply(detail.status)"
-				class="reply"
-			>
-				<textarea
-					v-model="reply"
-					rows="3"
-					placeholder="Responder como suporte (mínimo 5 caracteres)…"
-					:disabled="sending"
-				/>
-				<button
-					type="button"
-					class="primario"
-					:disabled="reply.trim().length < 5 || sending"
-					@click="sendReply"
-				>Responder</button>
-			</div>
-			<p
-				v-else
-				class="closed-note"
-			>{{ detail.status === "resolved" ? "Chamado resolvido" : "Chamado encerrado" }} — reabra para responder.</p>
+      <div
+        v-if="canReply(detail.status)"
+        class="reply"
+      >
+        <textarea
+          v-model="reply"
+          rows="3"
+          placeholder="Responder como suporte (mínimo 5 caracteres)…"
+          :disabled="sending"
+        />
+        <button
+          type="button"
+          class="primario"
+          :disabled="reply.trim().length < 5 || sending"
+          @click="sendReply"
+        >
+          Responder
+        </button>
+      </div>
+      <p
+        v-else
+        class="closed-note"
+      >
+        {{ detail.status === "resolved" ? "Chamado resolvido" : "Chamado encerrado" }} — reabra para responder.
+      </p>
 
-			<footer class="actions">
-				<button
-					v-for="t in transitions()"
-					:key="t.value"
-					type="button"
-					@click="patchStatus(t.value)"
-				>{{ t.label }}</button>
-			</footer>
+      <footer class="actions">
+        <button
+          v-for="t in transitions()"
+          :key="t.value"
+          type="button"
+          @click="patchStatus(t.value)"
+        >
+          {{ t.label }}
+        </button>
+      </footer>
 
-			<div
-				v-if="actionError"
-				class="error"
-				role="alert"
-			>{{ actionError }}</div>
-		</aside>
-	</section>
+      <div
+        v-if="actionError"
+        class="error"
+        role="alert"
+      >
+        {{ actionError }}
+      </div>
+    </aside>
+  </section>
 </template>
 
 <style scoped>

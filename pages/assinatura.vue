@@ -8,6 +8,8 @@ import {
   codeFromText,
   contractedPrice,
   dueLabel,
+  newPaymentSeen,
+  paidMark,
   PAYMENT_LABEL,
   planName,
   situation,
@@ -33,6 +35,13 @@ const busy = ref(false)
 const message = ref<string | null>(null)
 const promoText = ref('')
 const promoError = ref<string | null>(null)
+/** o que já estava pago quando a cobrança foi aberta */
+const before = ref<string | null>(null)
+
+function onOpened() {
+  opened.value = true
+  before.value = sub.value ? paidMark(sub.value) : null
+}
 
 async function load() {
   if (!customer.isLoggedIn) return
@@ -50,6 +59,7 @@ const onFocus = () => {
 }
 onMounted(async () => {
   await customer.ensureInit()
+  customer.useToken()
   ready.value = true
   await load()
   window.addEventListener('focus', onFocus)
@@ -66,7 +76,7 @@ const openMonthly = computed(() => sub.value?.overdue === true && sub.value.can_
 
 async function refreshPaid() {
   await load()
-  message.value = sub.value?.status === 'active' && !sub.value.overdue
+  message.value = sub.value && newPaymentSeen(before.value, sub.value)
     ? 'Pagamento confirmado. Sua assinatura está ativa.'
     : 'Ainda não vimos o pagamento. Se já pagou, aguarde um momento e tente de novo.'
 }
@@ -196,7 +206,7 @@ const cancelText = computed(() => {
               <AccountCheckoutButton
                 :order="{ plan: 'monthly', installments: 1 }"
                 label="Pagar mensalidade"
-                @opened="opened = true"
+                @opened="onOpened"
               />
             </div>
 
@@ -270,7 +280,7 @@ const cancelText = computed(() => {
             <AccountPlanPicker
               :key="String(openMonthly)"
               :annual-only="openMonthly"
-              @opened="opened = true"
+              @opened="onOpened"
             />
           </section>
 

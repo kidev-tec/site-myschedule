@@ -7,6 +7,8 @@ import {
   cleanCpf,
   codeFromText,
   contractedPrice,
+  newPaymentSeen,
+  paidMark,
   dueLabel,
   planName,
   situation,
@@ -103,6 +105,29 @@ describe("pagamento", () => {
   });
 });
 
+describe("confirmação do pagamento", () => {
+  const paid = (id: string) => ({ id, plan: "annual" as const, status: "paid" as const, value_cents: 1, due_date: null });
+
+  it("plano já ativo: só confirma com pagamento novo ou validade nova", () => {
+    const old = { ...base, payments: [paid("p1")] };
+    const mark = paidMark(old);
+    expect(newPaymentSeen(mark, old)).toBe(false);
+    expect(newPaymentSeen(mark, { ...old, payments: [paid("p2"), paid("p1")] })).toBe(true);
+    expect(newPaymentSeen(mark, { ...old, paid_until: "2028-01-10T15:00:00.000Z" })).toBe(true);
+    // pagamento devolvido não conta como novo
+    expect(
+      newPaymentSeen(mark, { ...old, payments: [paid("p1"), { ...paid("p3"), status: "refunded" as const }] }),
+    ).toBe(false);
+  });
+
+  it("sem plano em dia não confirma", () => {
+    const now = { ...base, payments: [paid("p9")] };
+    expect(newPaymentSeen(null, { ...now, status: "incomplete" })).toBe(false);
+    expect(newPaymentSeen(null, { ...now, overdue: true })).toBe(false);
+    expect(newPaymentSeen(null, now)).toBe(true);
+  });
+});
+
 describe("conta", () => {
   it("erros do login em português", () => {
     expect(authError("auth/invalid-credential")).toBe("E-mail ou senha incorretos.");
@@ -119,6 +144,10 @@ describe("conta", () => {
   it("a conta do site não passa pela lista de administradores", () => {
     const src = read("stores/customer.ts");
     expect(src).not.toContain("isAllowedEmail");
+    // sessão separada da do painel: o painel não derruba o cliente
+    expect(src).toContain("getCustomerAuth");
+    expect(src).not.toContain("getFirebaseAuth");
+    expect(read("lib/firebase.ts")).toMatch(/initializeApp\([\s\S]*"customer"/);
     expect(src).toContain("/v1/auth/sync");
   });
 

@@ -111,10 +111,12 @@ const statusColor: Record<string, string> = {
           <td>{{ l.professional_name }}</td>
           <td>{{ l.professional_email }}</td>
           <td>{{ l.business_name }}</td>
-          <td><span
-            class="badge"
-            :class="statusColor[l.status] ?? ''"
-          >{{ l.status }}</span></td>
+          <td>
+            <span
+              class="badge"
+              :class="statusColor[l.status] ?? ''"
+            >{{ l.status }}</span>
+          </td>
           <td>{{ fmt(l.created_at) }}</td>
         </tr>
       </tbody>

@@ -22,7 +22,7 @@ import {
 import { defineStore } from "pinia";
 import { authError } from "~/lib/account";
 import { api, setTokenGetter } from "~/lib/api";
-import { getFirebaseAuth } from "~/lib/firebase";
+import { getCustomerAuth } from "~/lib/firebase";
 
 let initPromise: Promise<void> | null = null;
 
@@ -54,21 +54,25 @@ export const useCustomerStore = defineStore("customer", {
       return initPromise;
     },
     async init() {
-      const auth = getFirebaseAuth();
+      const auth = getCustomerAuth();
       if (!auth) {
         this.error = "Login indisponível no momento.";
         return;
       }
-      setTokenGetter(async () => {
-        const u = auth.currentUser;
-        return u ? getIdTokenResult(u) : null;
-      });
+      this.useToken();
       setPersistence(auth, browserLocalPersistence).catch(() => {});
       return new Promise<void>((resolve) => {
         onAuthStateChanged(auth, async (user) => {
           await this.useUser(user);
           resolve();
         });
+      });
+    },
+    /** As chamadas à API passam a usar o login do cliente (não o do painel). */
+    useToken() {
+      setTokenGetter(async () => {
+        const u = getCustomerAuth()?.currentUser;
+        return u ? getIdTokenResult(u) : null;
       });
     },
     /** Espelha a conta na API (cria na primeira vez). */
@@ -81,6 +85,7 @@ export const useCustomerStore = defineStore("customer", {
       }
       this.email = user.email;
       this.name = name ?? user.displayName;
+      this.useToken();
       try {
         await api.post("/v1/auth/sync", this.name ? { name: this.name } : {});
         this.synced = true;
@@ -105,7 +110,7 @@ export const useCustomerStore = defineStore("customer", {
     },
     login(email: string, password: string) {
       return this.run(async () => {
-        const auth = getFirebaseAuth();
+        const auth = getCustomerAuth();
         if (!auth) throw new Error("sem firebase");
         const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
         await this.useUser(cred.user);
@@ -113,7 +118,7 @@ export const useCustomerStore = defineStore("customer", {
     },
     register(name: string, email: string, password: string) {
       return this.run(async () => {
-        const auth = getFirebaseAuth();
+        const auth = getCustomerAuth();
         if (!auth) throw new Error("sem firebase");
         const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
         await updateProfile(cred.user, { displayName: name.trim() }).catch(() => {});
@@ -122,7 +127,7 @@ export const useCustomerStore = defineStore("customer", {
     },
     google() {
       return this.run(async () => {
-        const auth = getFirebaseAuth();
+        const auth = getCustomerAuth();
         if (!auth) throw new Error("sem firebase");
         const cred = await signInWithPopup(auth, new GoogleAuthProvider());
         await this.useUser(cred.user);
@@ -130,14 +135,14 @@ export const useCustomerStore = defineStore("customer", {
     },
     resetPassword(email: string) {
       return this.run(async () => {
-        const auth = getFirebaseAuth();
+        const auth = getCustomerAuth();
         if (!auth) throw new Error("sem firebase");
         await sendPasswordResetEmail(auth, email.trim());
         this.notice = "Se houver uma conta com este e-mail, enviamos um link para criar uma senha nova.";
       });
     },
     async logout() {
-      const auth = getFirebaseAuth();
+      const auth = getCustomerAuth();
       if (auth) await signOut(auth).catch(() => {});
       this.email = null;
       this.name = null;

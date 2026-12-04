@@ -103,6 +103,23 @@ export const PAYMENT_LABEL = {
   refunded: "Devolvido",
 } as const;
 
+type PaidState = Pick<Subscription, "status" | "overdue" | "paid_until" | "payments">;
+
+/** Retrato do que já estava pago antes de abrir a cobrança. */
+export function paidMark(s: PaidState): string {
+  const ids = s.payments.filter((p) => p.status === "paid").map((p) => p.id).sort();
+  return `${s.paid_until ?? ""}|${ids.join(",")}`;
+}
+
+/**
+ * O pagamento desta cobrança caiu? Só vale se algo mudou desde o retrato
+ * (validade nova ou pagamento novo): quem já tinha plano ativo e está
+ * renovando não pode ver "confirmado" antes de pagar.
+ */
+export function newPaymentSeen(before: string | null, now: PaidState): boolean {
+  return now.status === "active" && !now.overdue && paidMark(now) !== before;
+}
+
 /** Texto embaixo da escolha de parcelas do anual. */
 export function annualPayNote(priceCents: number, chosen: Installment | null): string {
   if (!chosen) return "Pix, boleto ou cartão, sem juros.";
