@@ -39,7 +39,11 @@ function onSearch() {
 }
 onBeforeUnmount(() => clearTimeout(debounce));
 
+/** Corrida de listas: resposta atrasada de um load() antigo é descartada. */
+let loadSeq = 0;
+
 async function load() {
+	const seq = ++loadSeq;
 	loading.value = true;
 	error.value = null;
 	try {
@@ -49,14 +53,17 @@ async function load() {
 		});
 		if (q.value.trim()) params.set("q", q.value.trim());
 		if (status.value) params.set("status", status.value);
-		data.value = await api.get<TicketsPage>(
+		const found = await api.get<TicketsPage>(
 			`/v1/admin/tickets?${params.toString()}`,
 		);
+		if (seq !== loadSeq) return;
+		data.value = found;
 	} catch (e) {
+		if (seq !== loadSeq) return;
 		error.value =
 			e instanceof ApiError ? e.message : "Falha ao carregar chamados.";
 	} finally {
-		loading.value = false;
+		if (seq === loadSeq) loading.value = false;
 	}
 }
 
@@ -139,6 +146,15 @@ async function patchStatus(next: string) {
 function fmt(iso: string | null) {
 	return iso ? new Date(iso).toLocaleString("pt-BR") : "—";
 }
+function fmtDate(iso: string | null) {
+	return iso ? new Date(iso).toLocaleDateString("pt-BR") : "—";
+}
+/** Prévia truncada da última mensagem da thread (SPEC RF-03). */
+function preview(body: string | null) {
+	if (!body) return "—";
+	const t = body.trim();
+	return t.length > 60 ? `${t.slice(0, 57)}…` : t;
+}
 function go(p: number) {
 	page.value = p;
 	void load();
@@ -189,9 +205,14 @@ onMounted(load);
 
     <div
       v-if="loading && !data"
-      class="empty"
+      class="skeleton"
+      aria-busy="true"
     >
-      Carregando…
+      <div
+        v-for="i in 5"
+        :key="i"
+        class="sk-row"
+      />
     </div>
     <div
       v-else-if="data && data.items.length === 0"
@@ -207,10 +228,11 @@ onMounted(load);
       <thead>
         <tr>
           <th>Protocolo</th>
-          <th>Assunto</th>
           <th>Estabelecimento</th>
+          <th>Assunto</th>
           <th>Status</th>
-          <th>Atualizado</th>
+          <th>Última mensagem</th>
+          <th>Aberto em</th>
         </tr>
       </thead>
       <tbody>
@@ -219,7 +241,7 @@ onMounted(load);
           :key="t.id"
           :class="{ sel: detail && detail.id === t.id }"
         >
-          <td>
+          <td data-label="Protocolo">
             <button
               type="button"
               class="proto"
@@ -229,10 +251,24 @@ onMounted(load);
               {{ t.protocol }}
             </button>
           </td>
-          <td>{{ t.subject }}</td>
-          <td>{{ t.business_name }}</td>
-          <td><TicketStatusBadge :status="t.status" /></td>
-          <td>{{ fmt(t.updated_at) }}</td>
+          <td data-label="Estabelecimento">
+            {{ t.business_name }}
+          </td>
+          <td data-label="Assunto">
+            {{ t.subject }}
+          </td>
+          <td data-label="Status">
+            <TicketStatusBadge :status="t.status" />
+          </td>
+          <td
+            data-label="Última mensagem"
+            class="preview"
+          >
+            {{ preview(t.last_message) }}
+          </td>
+          <td data-label="Aberto em">
+            {{ fmtDate(t.created_at) }}
+          </td>
         </tr>
       </tbody>
     </table>
@@ -498,5 +534,58 @@ button:disabled {
 .closed-note {
 	font-size: 13px;
 	opacity: 0.7;
+}
+.preview {
+	max-width: 260px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.skeleton .sk-row {
+	height: 2.4rem;
+	border-radius: 8px;
+	margin-bottom: 0.6rem;
+	background: linear-gradient(90deg, #edf2f7 25%, #f7fafc 50%, #edf2f7 75%);
+	background-size: 200% 100%;
+	animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+@media (max-width: 767px) {
+	.list,
+	.list thead,
+	.list tbody,
+	.list tr,
+	.list td {
+		display: block;
+	}
+	.list thead {
+		display: none;
+	}
+	.list tr {
+		border: 1px solid var(--border);
+		border-radius: 10px;
+		margin-bottom: 0.6rem;
+		padding: 0.4rem;
+	}
+	.list td {
+		border: none;
+	}
+	.list td::before {
+		content: attr(data-label);
+		display: block;
+		font-size: 11px;
+		font-weight: 700;
+		opacity: 0.6;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+	}
+	.preview {
+		max-width: none;
+		white-space: normal;
+	}
 }
 </style>
