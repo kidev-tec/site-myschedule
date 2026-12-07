@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.3] — 2026-12-07
+
+### Retenção (resgate de assinantes)
+- **Banner de assinatura inativa**: para contas com assinatura cancelada, banner discreto oferecendo reativação; oculto quando a consulta falha (fail-safe público) e não aparece para quem está deslogado.
+- **Página "Minha assinatura"**: checkbox de opt-in de e-mails de retenção, gravado via PATCH e revertido com aviso se o salvamento falhar.
+- Não se consulta assinatura em `/assinatura` (evita banner redundante).
+
 ## [0.6.2] — 2026-12-04
 
 ### Botão Voltar nas páginas legais
