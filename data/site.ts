@@ -194,9 +194,9 @@ export const site = {
   },
 
   legal: {
-    lastUpdated: '01/12/2026',
-    // Termos mudam em data própria (a privacidade não mudou)
-    termsUpdated: '04/12/2026',
+    lastUpdated: '03/12/2026',
+    // Ambos os documentos reescritos na mesma data (SPEC-seguranca-lgpd)
+    termsUpdated: '03/12/2026',
     privacyPath: '/privacidade',
     termsPath: '/termos',
   },

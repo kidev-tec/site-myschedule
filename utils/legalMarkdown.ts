@@ -20,10 +20,80 @@ function inline(text: string): string {
   return text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
 }
 
+/** `## 1. Dados que coletamos` → `dados-que-coletamos` (âncora do TOC). */
+export function slugifyHeading(title: string): string {
+  return title
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/^[\d.]+\s*/, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}
+
+export interface LegalSection {
+  id: string
+  title: string
+}
+
+/** Extrai as seções (## Título) para o sumário/TOC das páginas legais. */
+export function extractToc(md: string): LegalSection[] {
+  const sections: LegalSection[] = []
+  for (const raw of md.split('\n')) {
+    const line = raw.trimEnd()
+    if (line.startsWith('## ')) {
+      const title = line.slice(3).trim()
+      sections.push({ id: slugifyHeading(title), title })
+    }
+  }
+  return sections
+}
+
+/** Linha separadora de tabela markdown: `|---|---|`. */
+const isTableSeparator = (cells: string[]) =>
+  cells.length > 0 && cells.every((c) => /^:?-{3,}:?$/.test(c.trim()))
+
+/**
+ * Bloco de linhas `| a | b |` → <table> (escape já aplicado às linhas).
+ * Primeira linha = cabeçalho; linha `|---|` é descartada.
+ */
+function renderTableBlock(lines: string[]): string {
+  const rows = lines.map((l) =>
+    l
+      .trim()
+      .replace(/^\|/, '')
+      .replace(/\|$/, '')
+      .split('|')
+      .map((c) => c.trim()),
+  )
+  const body: string[][] = []
+  let header: string[] | null = null
+  for (const cells of rows) {
+    if (isTableSeparator(cells)) continue
+    if (header === null) {
+      header = cells
+      continue
+    }
+    body.push(cells)
+  }
+  const th =
+    header === null
+      ? ''
+      : `<thead><tr>${header.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead>`
+  const tbody = `<tbody>${body
+    .map(
+      (cells) =>
+        `<tr>${cells.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`,
+    )
+    .join('')}</tbody>`
+  return `<table>${th}${tbody}</table>`
+}
+
 export function renderLegalMarkdown(md: string): string {
   const lines = escapeHtml(md).split('\n')
   const out: string[] = []
   let inList = false
+  let tableBlock: string[] = []
 
   const closeList = () => {
     if (inList) {
@@ -32,18 +102,34 @@ export function renderLegalMarkdown(md: string): string {
     }
   }
 
+  const closeTable = () => {
+    if (tableBlock.length > 0) {
+      out.push(renderTableBlock(tableBlock))
+      tableBlock = []
+    }
+  }
+
   for (const raw of lines) {
     const line = raw.trimEnd()
+
+    // tabela markdown (bloco de linhas iniciadas por |)
+    if (line.trim().startsWith('|')) {
+      closeList()
+      tableBlock.push(line)
+      continue
+    }
+    closeTable()
 
     if (line.trim() === '') {
       closeList()
       continue
     }
 
-    // ## título
+    // ## título (com âncora para o sumário)
     if (line.startsWith('## ')) {
       closeList()
-      out.push(`<h2>${inline(line.slice(3).trim())}</h2>`)
+      const title = line.slice(3).trim()
+      out.push(`<h2 id="${slugifyHeading(title)}">${inline(title)}</h2>`)
       continue
     }
 
@@ -63,6 +149,7 @@ export function renderLegalMarkdown(md: string): string {
   }
 
   closeList()
+  closeTable()
   return out.join('\n')
 }
 
