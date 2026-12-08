@@ -13,6 +13,7 @@ import {
   PAYMENT_LABEL,
   planName,
   situation,
+  type Me,
   type Subscription,
 } from '~/lib/account'
 import { api, ApiError } from '~/lib/api'
@@ -38,6 +39,35 @@ const promoError = ref<string | null>(null)
 /** o que já estava pago quando a cobrança foi aberta */
 const before = ref<string | null>(null)
 
+/** preferências de e-mail (SPEC-retenção RF-R7) */
+const optIn = ref(false)
+const prefBusy = ref(false)
+const prefError = ref<string | null>(null)
+
+async function loadPref() {
+  try {
+    const me = await api.get<Me>('/v1/me')
+    optIn.value = me.retention_opt_in
+    prefError.value = null
+  } catch {
+    // prefere não mostrar erro: o resto da página segue funcionando
+  }
+}
+
+async function setOptIn(v: boolean) {
+  prefBusy.value = true
+  try {
+    await api.patch('/v1/me', { retention_opt_in: v })
+    optIn.value = v
+    prefError.value = null
+  } catch {
+    prefError.value = 'Não foi possível salvar sua preferência. Tente de novo.'
+    optIn.value = !v
+  } finally {
+    prefBusy.value = false
+  }
+}
+
 function onOpened() {
   opened.value = true
   before.value = sub.value ? paidMark(sub.value) : null
@@ -62,6 +92,7 @@ onMounted(async () => {
   customer.useToken()
   ready.value = true
   await load()
+  if (customer.isLoggedIn) await loadPref()
   window.addEventListener('focus', onFocus)
 })
 onBeforeUnmount(() => window.removeEventListener('focus', onFocus))
@@ -313,6 +344,29 @@ const cancelText = computed(() => {
               role="alert"
             >
               {{ promoError }}
+            </p>
+          </section>
+
+          <section class="mt-8 rounded-2xl border border-agenva-navy/10 bg-white p-5">
+            <h2 class="font-bold text-agenva-navy">
+              E-mails
+            </h2>
+            <label class="mt-2 flex items-start gap-2 text-sm text-agenva-navy/85">
+              <input
+                v-model="optIn"
+                type="checkbox"
+                class="mt-0.5 size-4 accent-agenva-blue"
+                :disabled="prefBusy"
+                @change="setOptIn(optIn)"
+              >
+              <span>Quero receber e-mails de novidades e lembretes</span>
+            </label>
+            <p
+              v-if="prefError"
+              class="mt-2 text-sm text-red-800"
+              role="alert"
+            >
+              {{ prefError }}
             </p>
           </section>
 
