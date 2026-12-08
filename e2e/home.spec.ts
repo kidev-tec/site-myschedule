@@ -7,11 +7,11 @@ test.describe('AGENVA site', () => {
     await expect(page.locator('h1').first()).toBeVisible()
   })
 
-  test('segmentos: 9 dots', async ({ page }) => {
+  test('segmentos: 5 dots (fase comercial 1)', async ({ page }) => {
     await page.goto('/')
     const section = page.locator('section[aria-labelledby="segmentos-title"]')
     await expect(section).toBeVisible()
-    await expect(section.locator('[role="tablist"] button')).toHaveCount(9)
+    await expect(section.locator('[role="tablist"] button')).toHaveCount(5)
   })
 
   test('dot alterna slide', async ({ page }) => {

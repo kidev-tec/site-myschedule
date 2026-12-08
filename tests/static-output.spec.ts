@@ -207,7 +207,7 @@ describe('Gates ADR-S05 + ADR-R9 — trial público de 7 dias (SPEC-retenção v
     const html = readOut('index.html')
     const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
     const ogDesc = html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? ''
-    expect(desc).toContain('Gerencie sua agenda de atendimentos')
+    expect(desc).toContain('salões de beleza')
     expect(ogDesc).toBe(desc)
     for (const t of [desc, ogDesc]) {
       expect(t.match(/15 dias|teste gr[áa]tis|gr[áa]tis|per[íi]odo de teste|trial/i)).toBeNull()

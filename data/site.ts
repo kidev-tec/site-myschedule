@@ -14,9 +14,9 @@ export const site = {
   },
 
   seo: {
-    title: 'AGENVA — Agenda e clientes para barbearias, salões e autônomos',
+    title: 'AGENVA — Agenda para beleza, estética e bem-estar',
     description:
-      'Gerencie sua agenda de atendimentos, cadastre clientes, sincronize com o Google Calendar, fale com clientes pelo WhatsApp e receba pagamentos. Feito para barbearias, salões e profissionais autônomos.',
+      'Organize seus atendimentos, clientes e horários com o AGENVA. Uma agenda para autônomos, MEIs, salões de beleza, barbearias e profissionais de estética e bem-estar.',
   },
 
   nav: [
@@ -27,12 +27,12 @@ export const site = {
     { href: '/assinatura', label: 'Minha assinatura' },
   ],
 
-  // Copy do hero CONGELADA (PLAN §Copy do hero congelada)
+  // SPEC-site-posicionamento v1.0.0 — copy congelada do posicionamento fase 1
   hero: {
-    eyebrow: 'Agenda simples para o seu negócio',
-    title: 'Sua agenda, seu negócio. Sem horários perdidos.',
+    eyebrow: 'BELEZA, ESTÉTICA E BEM-ESTAR',
+    title: 'Organize seus atendimentos em uma só agenda.',
     subtitle:
-      'AGENVA é multi-segmento: organize os atendimentos do seu negócio em um só lugar — agenda, clientes, WhatsApp, Google Calendar e cobrança mensal simples. Da barbearia à veterinária, da clínica ao pet shop.',
+      'O AGENVA é para quem atende por conta própria, como autônomo ou MEI, e para equipes de salões de beleza, barbearias e espaços de estética e bem-estar.',
     primaryCta: 'Baixar o app',
     secondaryCta: 'Falar no WhatsApp',
     proof: 'Teste grátis por 7 dias. Planos mensal e anual.',
@@ -56,54 +56,39 @@ export const site = {
     },
   ],
 
-  // Segmentos reais do app (lib/core/segment/segment_preset.dart) — copy multi-serviço
+  // Públicos da fase comercial 1 (SPEC-site-posicionamento RF-P3).
+  // Capacidades multi-segmento do app permanecem no onboarding/presets — só a
+  // comunicação pública muda.
   segments: [
     {
-      title: 'Estética & Beleza',
+      title: 'Autônomos e MEIs da beleza',
       description:
-        'Corte, escova, manicure — serviços com duração e preço já sugeridos, você só ajusta.',
-      image: '/segments/estetica-beleza.webp',
+        'Organize seus atendimentos, gerencie seus horários e ofereça uma experiência mais profissional aos seus clientes.',
+      image: '/segments/autonomos-meis-beleza.webp',
     },
     {
-      title: 'Barbearia',
-      description: 'Corte máquina, barba, combo — agenda cheia sem conflito de horário.',
-      image: '/segments/barbearia.webp',
-    },
-    {
-      title: 'Odontologia',
-      description: 'Consulta, limpeza, avaliação: horários clínicos organizados por profissional.',
-      image: '/segments/odontologia.webp',
-    },
-    {
-      title: 'Medicina',
-      description: 'Consulta e retorno com duração definida — sem sobreposição na sua rotina.',
-      image: '/segments/medicina.webp',
-    },
-    {
-      title: 'Estética Automotiva',
-      description: 'Lavagem, polimento, higienização interna — serviços longos bloqueiam a agenda certa.',
-      image: '/segments/estetica-automotiva.webp',
-    },
-    {
-      title: 'Banho e Tosa',
-      description: 'Banho e tosa por porte do pet, com histórico de cada cliente de quatro patas.',
-      image: '/segments/banho-tosa.webp',
-    },
-    {
-      title: 'Veterinária',
-      description: 'Consulta e vacinação com lembrete pelo WhatsApp para o tutor não esquecer.',
-      image: '/segments/veterinaria.webp',
-    },
-    {
-      title: 'Mecânica',
-      description: 'Revisão e troca de óleo com tempo de serviço real — o cliente vê o horário livre de verdade.',
-      image: '/segments/mecanica.webp',
-    },
-    {
-      title: 'E qualquer outro serviço',
+      title: 'Salões de beleza',
       description:
-        'O app é multi-segmento: escolha o seu, receba serviços sugeridos e customize tudo por cima.',
-      image: '/segments/autonoma-hero.webp',
+        'Organize os horários do salão, os serviços e os atendimentos da sua equipe em um só lugar.',
+      image: '/segments/saloes-beleza.webp',
+    },
+    {
+      title: 'Barbearias',
+      description:
+        'Gerencie seus horários de cortes e serviços de barba, mantendo a rotina de atendimentos organizada.',
+      image: '/segments/barbearias.webp',
+    },
+    {
+      title: 'Estética',
+      description:
+        'Organize seus procedimentos estéticos, horários e relacionamento com seus clientes.',
+      image: '/segments/estetica.webp',
+    },
+    {
+      title: 'Bem-estar',
+      description:
+        'Organize suas sessões e disponibilize uma experiência de agendamento mais prática para seus clientes.',
+      image: '/segments/bem-estar.webp',
     },
   ],
 
@@ -178,7 +163,7 @@ export const site = {
     {
       question: 'Como falo com o suporte?',
       answer:
-        'Pelo WhatsApp (55) 98 9209-3812. Buscamos 99% de disponibilidade, mas o serviço pode passar por manutenções periódicas.',
+        'Pelo WhatsApp (13) 99787-0601 ou e-mail atendimento@agenva.app.br. Buscamos 99% de disponibilidade, mas o serviço pode passar por manutenções periódicas.',
     },
   ],
 
@@ -190,8 +175,12 @@ export const site = {
   },
 
   contact: {
-    whatsappLabel: '(55) 98 9209-3812',
-    whatsappUrl: 'https://wa.me/559892093812',
+  whatsappLabel: '(13) 99787-0601',
+  whatsappUrl: 'https://wa.me/5513997870601',
+  // Confirmado 08/12 (Ezequias criou a caixa) — SPEC RF-P5
+  email: 'atendimento@agenva.app.br',
+  // Formato schema.org usado no JSON-LD (app.vue)
+  telephone: '+55-13-99787-0601',
   },
 
   legal: {
