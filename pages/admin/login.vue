@@ -157,6 +157,17 @@ async function submit() {
         <p class="hint">
           Acesso concedido apenas a contas autorizadas.
         </p>
+        <p class="legal-links">
+          <NuxtLink
+            to="/privacidade"
+            target="_blank"
+          >Política de Privacidade</NuxtLink>
+          <span aria-hidden="true">·</span>
+          <NuxtLink
+            to="/termos"
+            target="_blank"
+          >Termos de Uso</NuxtLink>
+        </p>
       </form>
     </main>
   </div>
@@ -343,6 +354,22 @@ button:hover:not(:disabled) {
   font-size: 12.5px;
   color: #8b98ad;
   text-align: center;
+}
+.legal-links {
+  margin-top: 10px;
+  font-size: 12.5px;
+  text-align: center;
+}
+.legal-links a {
+  color: #1e96e8;
+  text-decoration: none;
+}
+.legal-links a:hover {
+  text-decoration: underline;
+}
+.legal-links span {
+  color: #8b98ad;
+  margin: 0 6px;
 }
 .error {
   font-size: 13px;

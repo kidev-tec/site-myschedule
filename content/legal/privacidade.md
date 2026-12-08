@@ -1,87 +1,130 @@
 **Política de Privacidade — AGENVA**
 
-*Última atualização: 01/12/2026*
+*Última atualização: 03/12/2026*
 
-Esta política explica quais dados o AGENVA coleta, por que, e
-quais são os seus direitos pela **LGPD (Lei 13.709/2018)**.
+Esta política explica quais dados o AGENVA coleta, por que coleta,
+com quem os compartilha, por quanto tempo os mantém e quais são os
+seus direitos pela **LGPD (Lei 13.709/2018)**.
 
-## 1. Dados que coletamos
+## 1. Dados que coletamos (mapa de dados)
+
+Coletamos apenas o necessário para o funcionamento da agenda.
+Não coletamos CPF — o campo foi removido do produto.
 
 **Sobre o profissional (você):**
-- Nome, e-mail e telefone (cadastro/login via Google)
-- Nome do negócio e segmento de atuação
-- Horários de trabalho configurados
+- Nome, e-mail e telefone (cadastro/login via Google/Firebase)
+- Nome do negócio, segmento de atuação e horários de trabalho
+- Token de atualização do Google Calendar, se você conectar a agenda
+  (armazenado criptografado)
+- Token de dispositivo (FCM) para notificações push
 
 **Sobre os clientes que você cadastra:**
 - Nome e WhatsApp (obrigatórios para o agendamento)
-- E-mail e aniversário (opcionais)
+- E-mail, aniversário, endereço e notas (opcionais)
 
 **Sobre os agendamentos:**
 - Serviço, data, hora, status e origem (app ou link público)
 
-**Recebimento online (opcional):**
-- Para criar sua conta Asaas: CPF/CNPJ, data de nascimento ou tipo de
-  empresa, celular, e-mail, faturamento mensal e endereço — enviados
-  **apenas ao Asaas**; o AGENVA não guarda o faturamento informado;
-- Para conectar sua conta Asaas: a chave de API "Agenva", guardada
-  **criptografada**;
-- Das cobranças por link: valor, vencimento, situação e o CPF do seu
-  cliente (exigido pelo Asaas para emitir a cobrança).
+**Financeiro (cobranças):**
+- Cobranças geradas via Asaas: valor, vencimento e situação
+- O AGENVA **não armazena dados de cartão** em nenhuma hipótese
 
-## 2. Por que coletamos (bases legais)
+**Segurança e auditoria:**
+- Endereço IP em **hash SHA-256 com salt** (nunca em texto legível)
+- User-agent e registros de auditoria das ações administrativas
 
-- **Execução de contrato**: os dados são necessários para o
-  funcionamento da agenda que você contratou.
-- **Legítimo interesse**: melhorias de segurança e prevenção a abusos.
+## 2. Bases legais (art. 7º da LGPD)
 
-Não usamos seus dados nem os dados dos seus clientes para publicidade.
+- **Execução de contrato**: funcionamento da agenda e cobrança da
+  assinatura que você contratou.
+- **Obrigação legal**: cumprimento de obrigações fiscais e requisições
+  legais ou judiciais.
+- **Legítimo interesse**: segurança da plataforma e prevenção a abusos
+  (logs de acesso e auditoria).
+- **Consentimento**: envio de mensagens de marketing (opt-in, revogável)
+  e conexão do Google Calendar.
 
-## 3. Compartilhamento
+Não usamos seus dados nem os dados dos seus clientes para publicidade
+de terceiros.
 
-Seus dados **não são vendidos nem compartilhados** com terceiros, exceto:
-- Firebase/Google Cloud (infraestrutura: autenticação e banco de dados,
-  protegidos por contrato de processamento de dados do Google);
-- **Asaas**, somente se você ativar o recebimento online: dados do seu
-  cadastro no Asaas e, nas cobranças, nome e CPF do seu cliente, valor e
-  vencimento — o necessário para emitir e acompanhar a cobrança;
-- quando exigido por lei ou ordem judicial.
+## 3. Compartilhamento e transferência internacional
 
-## 4. Onde os dados ficam
+Seus dados **não são vendidos**. Compartilhamos apenas com os
+prestadores abaixo, cada um com a finalidade e a localidade indicadas:
 
-Em servidores do Google Cloud (Supabase), na região definida pelo
-provedor, com criptografia em trânsito e em repouso.
+| Prestador | Dados | Localidade |
+|---|---|---|
+| Firebase/Google | E-mail/telefone para autenticação (login) | EUA |
+| Supabase | Banco de dados PostgreSQL (todos os dados acima) | região do provedor |
+| Hostinger | API da plataforma (VM própria) | Brasil/EUA |
+| Vercel | Site e painel administrativo | EUA |
+| Resend | E-mails transacionais (ex.: confirmações) | EUA |
+| Asaas | Subconta e cobranças (se ativar recebimento online) | Brasil |
 
-## 5. Seus direitos (Art. 18 da LGPD)
+A transferência internacional (arts. 33 a 36 da LGPD) ocorre somente
+com prestadores que oferecem garantias contratuais de proteção de
+dados. O **Asaas** processa tudo no Brasil.
+
+## 4. Retenção de dados
+
+- **Sua conta**: enquanto estiver ativa.
+- **Clientes e agendamentos**: enquanto sua conta existir.
+- **Logs de acesso**: mínimo de **seis meses** (art. 15 do Marco Civil
+  da Internet, Lei 12.965/2014).
+- **Backups**: até 30 dias.
+
+## 5. Seus direitos (art. 18 da LGPD)
 
 A qualquer momento você pode solicitar:
-- **Acesso** aos seus dados;
-- **Correção** de dados incompletos ou desatualizados;
-- **Portabilidade** (exportação);
-- **Eliminação** dos dados — ao excluir sua conta, removemos
-  permanentemente seus clientes e agendamentos (dados pessoais);
-- **Informação** sobre com quem compartilhamos.
+- **Acesso** aos seus dados
+- **Correção** de dados incompletos ou desatualizados
+- **Anonimização** de dados não essenciais
+- **Portabilidade** dos dados em **formato JSON** (botão no app ou via DPO)
+- **Eliminação** — a exclusão da conta elimina os dados **imediatamente**,
+  em uma única transação
+- **Informação** sobre compartilhamentos
+- **Revogação** de consentimentos (marketing, Google Calendar)
+- **Oposição** ao tratamento baseado em legítimo interesse (art. 18, IX)
 
-Para exercer qualquer direito, use a opção de exclusão de conta ou
-fale com o suporte.
+## 6. Como exercer seus direitos
 
-## 6. Dados dos SEUS clientes
+- **No app**: Configurações → Exportar dados / Excluir conta
+- **Pelo painel** (administradores): exportação por tenant
+- **Pelo DPO**: canal da seção 7
 
-Você é o **controlador** dos dados dos seus clientes — nós somos apenas
-operadores. Se um seu cliente pedir os próprios dados ou a exclusão
-deles, o pedido é com você, e o app te dá as ferramentas para atender
-(excluir cliente apaga o registro do banco).
+## 7. Encarregado de dados (DPO)
 
-## 7. Retenção
+**Rafael Zendron, Encarregado de Proteção de Dados — AGENVA**
+(art. 41, § 2º, da LGPD).
+Canal: WhatsApp **(55) 98 9209-3812** (monitorado).
 
-Enquanto sua conta existir, os dados são mantidos. Após solicitação de
-exclusão, os dados pessoais são removidos em até 30 dias, exceto
-registros que a lei exija manter.
+## 8. Autoridade Nacional (ANPD)
 
-## 8. Menores de idade
+Você tem direito a reclamar do tratamento dos seus dados junto à
+**ANPD** (art. 18-B da LGPD): https://www.gov.br/anpd
+
+## 9. Dados dos SEUS clientes
+
+Você é o **controlador** dos dados dos seus clientes — o AGENVA é
+apenas **operador**. Se um cliente seu pedir os próprios dados ou a
+exclusão deles, o pedido é com você, e o app te dá as ferramentas
+para atender (excluir cliente apaga o registro do banco).
+
+## 10. Incidentes de segurança (art. 48)
+
+Em caso de incidente que possa causar risco relevante a você,
+comunicaremos a **ANPD em até 72 horas** e os titulares afetados.
+Medidas de proteção em vigor: TLS em trânsito, controle de acesso por
+papel (RBAC de administradores), registro de auditoria append-only e
+backup diário.
+
+## 11. Menores de idade
 
 O app não é direcionado a menores de 16 anos sem consentimento dos
-responsáveis.
+responsáveis (art. 14 da LGPD).
 
-## 9. Contato
+## 12. Contato e alterações
 
-Encarregado (DPO): suporte da AGENVA via WhatsApp (55) 98 9209-3812.
+Dúvidas sobre esta política: WhatsApp **(55) 98 9209-3812**.
+Esta política pode ser atualizada; a data no topo indica a versão
+vigente, e mudanças relevantes serão comunicadas no app.

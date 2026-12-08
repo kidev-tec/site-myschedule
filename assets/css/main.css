@@ -36,3 +36,29 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Páginas legais (privacidade/termos) */
+.legal {
+  line-height: 1.7;
+}
+.legal h2 {
+  margin-top: 2rem;
+  font-weight: 600;
+  scroll-margin-top: 1rem;
+}
+.legal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.92rem;
+}
+.legal th,
+.legal td {
+  border: 1px solid #e5e7eb;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal thead th {
+  background: #f1f5f9;
+}

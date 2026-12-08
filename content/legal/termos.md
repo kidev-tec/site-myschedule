@@ -1,6 +1,6 @@
 **Termos de Uso — AGENVA**
 
-*Última atualização: 04/12/2026*
+*Última atualização: 03/12/2026*
 
 ## 1. O que é o app
 
@@ -13,6 +13,10 @@ link público.
 
 Ao criar uma conta você concorda com estes termos. Se não concorda,
 não utilize o aplicativo.
+
+Nada nestes Termos pretende eximir o fornecedor de responsabilidades
+previstas no **Código de Defesa do Consumidor** (Lei 8.078/1990,
+art. 51).
 
 ## 3. Sua conta
 
@@ -42,21 +46,27 @@ manutenções. Não garantimos que o serviço seja ininterrupto.
 
 ## 7. Assinatura e cancelamento
 
-O AGENVA é um serviço pago por assinatura. Para criar e editar
-agendamentos é necessária uma assinatura ativa desde o início.
-Há os planos **mensal** e **anual**. Os preços, as promoções e as condições
-de cada plano aparecem antes do pagamento.
+O AGENVA é um serviço pago por assinatura de **R$ 29,90/mês**. Para criar e editar agendamentos é necessária uma assinatura ativa desde o início.
 
-- **Mensal:** renova todo mês, até você cancelar. Se a promoção tiver prazo,
-  mostramos por quantos meses ela vale e o preço seguinte.
-- **Anual:** um pagamento vale 12 meses e não renova sozinho. À vista não tem
-  juros; parcelado no cartão pode ter, e o total aparece antes.
-- **Atraso:** depois do vencimento, você usa normalmente por mais 3 dias.
-  Depois, seus dados ficam disponíveis somente para leitura.
-- **Cancelamento:** você cancela a cobrança mensal quando quiser e usa até o
-  fim do período já pago.
+- **Renovação**: a assinatura mensal renova todo mês até você cancelar.
+  Os preços e as condições aparecem antes do pagamento.
+- **Assinatura vencida**: seus dados continuam disponíveis **somente para
+  leitura** (modo leitura) — você pode consultar a agenda e os clientes,
+  mas o app bloqueia a criação e edição de registros até a regularização.
+- **Cancelamento**: você cancela a cobrança mensal quando quiser e usa
+  até o fim do período já pago.
 
-## 8. Recebimento online (Asaas)
+## 8. Exclusão de conta
+
+- **No app**: Configurações → Excluir conta, com confirmação dupla
+  (digitando EXCLUIR).
+- **Pelo DPO**: solicitação pelo WhatsApp (55) 98 9209-3812, atendida
+  em até **quinze dias úteis**.
+- O resultado é a **eliminação permanente** da conta e de todos os
+  dados a ela vinculados (clientes, agendamentos e financeiro),
+  em uma única operação.
+
+## 9. Recebimento online (Asaas)
 
 O recebimento online é **opcional**. Com ele, você gera links de cobrança
 (Pix, cartão ou boleto) e o pagamento entra sozinho no AGENVA. O
@@ -92,12 +102,20 @@ Sobre a chave de API:
 As taxas das cobranças são as do seu contrato com o Asaas. O uso da conta
 Asaas segue os termos do próprio Asaas.
 
-## 9. Alterações destes termos
+## 10. Reporte de vulnerabilidades
+
+Encontrou uma falha de segurança? Reporte pelo WhatsApp do DPO
+((55) 98 9209-3812) — canal **diferenciado do suporte técnico**, com
+resposta em até **72 horas**. Não divulgue a falha publicamente antes
+da correção.
+
+## 11. Alterações destes termos
 
 Podemos atualizar estes termos. Mudanças relevantes serão comunicadas
 no app. O uso contínuo após a mudança implica aceite.
 
-## 10. Contato
+## 12. Contato
 
-Dúvidas sobre estes termos: fale com o suporte pelo WhatsApp (55) 98
-9209-3812.
+- Suporte e dúvidas de uso: WhatsApp **(55) 98 9209-3812**
+- Encarregado de Proteção de Dados (DPO): WhatsApp **(55) 98 9209-3812**
+  (canal monitorado, com resposta diferenciada)

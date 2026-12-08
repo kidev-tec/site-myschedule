@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { site, siteUrl } from '~/data/site'
 import termsMd from '~/content/legal/termos.md?raw'
-import { extractLegalHeader, renderLegalMarkdown } from '~/utils/legalMarkdown'
+import { extractLegalHeader, extractToc, renderLegalMarkdown } from '~/utils/legalMarkdown'
 
 useHead({
   title: 'Termos de Uso — AGENVA',
@@ -15,6 +15,7 @@ useHead({
 })
 
 const header = extractLegalHeader(termsMd)
+const toc = extractToc(header.body)
 const bodyHtml = renderLegalMarkdown(header.body)
 </script>
 
@@ -33,6 +34,7 @@ const bodyHtml = renderLegalMarkdown(header.body)
         <p class="legal-source">
           Documento oficial do aplicativo AGENVA (versão de {{ site.legal.termsUpdated }}).
         </p>
+        <LegalToc :sections="toc" />
         <!-- Seguro por construção: todo texto é escapado em utils/legalMarkdown.ts -->
         <div v-html="bodyHtml" />
       </article>

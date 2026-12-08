@@ -53,29 +53,84 @@ describe('AC1 — SSG puro', () => {
   })
 })
 
-describe('AC2 — páginas LGPD', () => {
+describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
   it('footer da home linka /privacidade e /termos', () => {
     const html = readOut('index.html')
     expect(html).toContain('href="/privacidade"')
     expect(html).toContain('href="/termos"')
   })
 
-  it('privacidade contém título, data e texto LGPD migrado literalmente', () => {
+  it('privacidade: 12 seções (h2) + TOC com as mesmas âncoras', () => {
     const html = readOut('privacidade/index.html')
-    expect(html).toContain('Política de Privacidade')
-    expect(html).toContain('01/12/2026')
-    expect(html).toContain('LGPD (Lei 13.709/2018)')
-    // R3: reuso literal — a inconsistência "Google Cloud (Supabase)" é intencional
-    expect(html).toContain('Google Cloud (Supabase)')
-    expect(html).toContain('55) 98 9209-3812')
+    const h2 = (html.match(/<h2 id="/g) ?? []).length
+    const toc = (html.match(/href="#[a-z0-9-]+"/g) ?? []).length
+    expect(h2).toBe(12)
+    expect(toc).toBe(12)
   })
 
-  it('termos contém título, data e seções migradas', () => {
+  it('privacidade: conteúdo RF-S4 (DPO, ANPD, Marco Civil, art.48, transferência)', () => {
+    const html = readOut('privacidade/index.html')
+    expect(html).toContain('03/12/2026')
+    expect(html).toContain('LGPD (Lei 13.709/2018)')
+    // DPO nomeado (art. 41 §2º)
+    expect(html).toContain('Rafael Zendron, Encarregado de Proteção de Dados')
+    // ANPD art. 18-B
+    expect(html).toContain('https://www.gov.br/anpd')
+    // Marco Civil art. 15 — logs ≥ 6 meses
+    expect(html).toContain('seis meses')
+    expect(html).toContain('Lei 12.965/2014')
+    // Incidentes art. 48 — 72h
+    expect(html).toContain('72 horas')
+    // Transferência internacional arts. 33-36 — tabela por prestador
+    expect(html).toContain('transferência internacional')
+    for (const p of ['Firebase/Google', 'Supabase', 'Vercel', 'Resend', 'Asaas']) {
+      expect(html).toContain(p)
+    }
+    expect(html).toContain('<table>')
+    expect(html).toContain('55) 98 9209-3812')
+    // Direitos art. 18 completos
+    expect(html).toContain('Anonimização')
+    expect(html).toContain('formato JSON')
+    expect(html).toContain('Oposição')
+    expect(html).toContain('Revogação')
+  })
+
+  it('privacidade: correções factuais — sem "Google Cloud (Supabase)" nem exclusão "30 dias"', () => {
+    const html = readOut('privacidade/index.html')
+    expect(html).not.toContain('Google Cloud (Supabase)')
+    // eliminação imediata na exclusão de conta (não "em até 30 dias")
+    expect(html).not.toContain('em até 30 dias')
+    // mapa de dados sem CPF (coluna dropada — RF-S1)
+    expect(html).not.toContain('CPF (opcional)')
+    expect(html).not.toMatch(/campo CPF|CPF do seu cliente/)
+  })
+
+  it('termos: 12 seções (h2) + TOC com as mesmas âncoras', () => {
+    const html = readOut('termos/index.html')
+    const h2 = (html.match(/<h2 id="/g) ?? []).length
+    const toc = (html.match(/href="#[a-z0-9-]+"/g) ?? []).length
+    expect(h2).toBe(12)
+    expect(toc).toBe(12)
+  })
+
+  it('termos: conteúdo RF-S5 (exclusão, CDC art.51, vulnerabilidades, §7 sem trial)', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('04/12/2026')
+    expect(html).toContain('03/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
+    // Seção Exclusão de Conta — quinze dias úteis (G-T1 proíbe "15 dias" literal)
+    expect(html).toContain('Exclusão de conta')
+    expect(html).toContain('quinze dias úteis')
+    expect(html).toContain('EXCLUIR')
+    // Caveat CDC art. 51
+    expect(html).toContain('Código de Defesa do Consumidor')
+    // Reporte de vulnerabilidades — SLA 72h
+    expect(html).toContain('vulnerabilidades')
+    expect(html).toContain('72 horas')
+    // §7: preço + modo leitura (SPEC-pricing — sem trial)
+    expect(html).toContain('R$ 29,90/mês')
+    expect(html).toContain('modo leitura')
   })
 })
 
@@ -165,6 +220,24 @@ describe('Gates ADR-S05 — fim do trial + preço promocional de lançamento (SP
     const html = readOut('termos/index.html')
     expect(html).toContain('assinatura ativa desde o início')
     expect(html).toContain('somente leitura')
+  })
+})
+
+describe('RF-S9-site — security headers (vercel.json)', () => {
+  it('vercel.json existe e aplica os 5 headers em todas as rotas', () => {
+    const cfg = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'))
+    const all = cfg.headers.find((h: { source: string }) => h.source === '/(.*)')
+    expect(all).toBeDefined()
+    const headers: Record<string, string> = {}
+    for (const h of all.headers) headers[h.key] = h.value
+    expect(headers['X-Content-Type-Options']).toBe('nosniff')
+    expect(headers['X-Frame-Options']).toBe('DENY')
+    expect(headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
+    expect(headers['Strict-Transport-Security']).toBe('max-age=15552000')
+    // CSP Report-Only (Nuxt usa inline styles — não enforce)
+    expect(headers['Content-Security-Policy-Report-Only']).toBe(
+      "default-src 'self'; style-src 'self' 'unsafe-inline'; report-uri /csp-report",
+    )
   })
 })
 
