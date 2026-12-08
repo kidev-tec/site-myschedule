@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.0] — 2026-12-08
+
+### Reposicionamento comercial — fase 1 (beleza, estética e bem-estar)
+- **Hero novo**: o site apresenta o AGENVA para quem trabalha com beleza, estética e bem-estar (SPEC-site-posicionamento v1.0.0).
+- **Carrossel de públicos**: 5 cards — autônomos e MEIs da beleza, salões de beleza, barbearias, estética e bem-estar.
+- **WhatsApp unificado**: (13) 99787-0601 em todas as superfícies (hero, rodapé e JSON-LD); o número antigo saiu do site.
+- **E-mail de atendimento**: atendimento@agenva.app.br no rodapé.
+- **SEO renovado**: metas e dados estruturados alinhados ao novo posicionamento.
+
 ## [0.6.3] — 2026-12-07
 
 ### Retenção (resgate de assinantes)
