@@ -1,6 +1,6 @@
 **Política de Privacidade — AGENVA**
 
-*Última atualização: 03/12/2026*
+*Última atualização: 08/12/2026*
 
 Esta política explica quais dados o AGENVA coleta, por que coleta,
 com quem os compartilha, por quanto tempo os mantém e quais são os
@@ -96,7 +96,7 @@ A qualquer momento você pode solicitar:
 
 **Rafael Zendron, Encarregado de Proteção de Dados — AGENVA**
 (art. 41, § 2º, da LGPD).
-Canal: WhatsApp **(55) 98 9209-3812** (monitorado).
+Canal: WhatsApp **(13) 99787-0601** (monitorado).
 
 ## 8. Autoridade Nacional (ANPD)
 
@@ -125,6 +125,6 @@ responsáveis (art. 14 da LGPD).
 
 ## 12. Contato e alterações
 
-Dúvidas sobre esta política: WhatsApp **(55) 98 9209-3812**.
+Dúvidas sobre esta política: WhatsApp **(13) 99787-0601** ou e-mail **atendimento@agenva.app.br**.
 Esta política pode ser atualizada; a data no topo indica a versão
 vigente, e mudanças relevantes serão comunicadas no app.

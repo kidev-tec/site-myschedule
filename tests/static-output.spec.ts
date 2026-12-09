@@ -70,7 +70,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
 
   it('privacidade: conteúdo RF-S4 (DPO, ANPD, Marco Civil, art.48, transferência)', () => {
     const html = readOut('privacidade/index.html')
-    expect(html).toContain('03/12/2026')
+    expect(html).toContain('08/12/2026')
     expect(html).toContain('LGPD (Lei 13.709/2018)')
     // DPO nomeado (art. 41 §2º)
     expect(html).toContain('Rafael Zendron, Encarregado de Proteção de Dados')
@@ -87,7 +87,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
       expect(html).toContain(p)
     }
     expect(html).toContain('<table>')
-    expect(html).toContain('55) 98 9209-3812')
+    expect(html).toContain('13) 99787-0601')
     // Direitos art. 18 completos
     expect(html).toContain('Anonimização')
     expect(html).toContain('formato JSON')
@@ -116,7 +116,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
   it('termos: conteúdo RF-S5 (exclusão, CDC art.51, vulnerabilidades, §7 sem trial)', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('03/12/2026')
+    expect(html).toContain('08/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
     // Seção Exclusão de Conta — quinze dias úteis (G-T1 proíbe "15 dias" literal)
