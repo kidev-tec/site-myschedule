@@ -1,6 +1,6 @@
 **Termos de Uso — AGENVA**
 
-*Última atualização: 03/12/2026*
+*Última atualização: 09/12/2026*
 
 ## 1. O que é o app
 
@@ -60,7 +60,7 @@ O AGENVA é um serviço pago por assinatura de **R$ 29,90/mês**. Para criar e e
 
 - **No app**: Configurações → Excluir conta, com confirmação dupla
   (digitando EXCLUIR).
-- **Pelo DPO**: solicitação pelo WhatsApp (55) 98 9209-3812, atendida
+- **Pelo DPO**: solicitação pelo WhatsApp (13) 99787-0601, atendida
   em até **quinze dias úteis**.
 - O resultado é a **eliminação permanente** da conta e de todos os
   dados a ela vinculados (clientes, agendamentos e financeiro),
@@ -105,9 +105,10 @@ Asaas segue os termos do próprio Asaas.
 ## 10. Reporte de vulnerabilidades
 
 Encontrou uma falha de segurança? Reporte pelo WhatsApp do DPO
-((55) 98 9209-3812) — canal **diferenciado do suporte técnico**, com
+((13) 99787-0601) — canal **diferenciado do suporte técnico**, com
 resposta em até **72 horas**. Não divulgue a falha publicamente antes
-da correção.
+da correção. O e-mail do Encarregado consta na seção 7 da Política de
+Privacidade.
 
 ## 11. Alterações destes termos
 
@@ -116,6 +117,7 @@ no app. O uso contínuo após a mudança implica aceite.
 
 ## 12. Contato
 
-- Suporte e dúvidas de uso: WhatsApp **(55) 98 9209-3812**
-- Encarregado de Proteção de Dados (DPO): WhatsApp **(55) 98 9209-3812**
-  (canal monitorado, com resposta diferenciada)
+- Suporte e dúvidas de uso: WhatsApp **(13) 99787-0601**
+- Encarregado de Proteção de Dados (DPO): WhatsApp **(13) 99787-0601**
+  (canal monitorado, com resposta diferenciada; e-mail na seção 7 da
+  Política de Privacidade)

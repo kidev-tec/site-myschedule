@@ -1,6 +1,6 @@
 **Política de Privacidade — AGENVA**
 
-*Última atualização: 03/12/2026*
+*Última atualização: 09/12/2026*
 
 Esta política explica quais dados o AGENVA coleta, por que coleta,
 com quem os compartilha, por quanto tempo os mantém e quais são os
@@ -55,9 +55,8 @@ prestadores abaixo, cada um com a finalidade e a localidade indicadas:
 | Prestador | Dados | Localidade |
 |---|---|---|
 | Firebase/Google | E-mail/telefone para autenticação (login) | EUA |
-| Supabase | Banco de dados PostgreSQL (todos os dados acima) | região do provedor |
-| Hostinger | API da plataforma (VM própria) | Brasil/EUA |
-| Vercel | Site e painel administrativo | EUA |
+| Supabase | Banco de dados PostgreSQL da API (contas, clientes, agendamentos e financeiro) | região do provedor |
+| Hostinger | Site, painel administrativo (hcdn) e API da plataforma (VM própria) | Brasil/EUA |
 | Resend | E-mails transacionais (ex.: confirmações) | EUA |
 | Asaas | Subconta e cobranças (se ativar recebimento online) | Brasil |
 
@@ -79,7 +78,8 @@ A qualquer momento você pode solicitar:
 - **Acesso** aos seus dados
 - **Correção** de dados incompletos ou desatualizados
 - **Anonimização** de dados não essenciais
-- **Portabilidade** dos dados em **formato JSON** (botão no app ou via DPO)
+- **Portabilidade** dos dados em **formato JSON** — solicitação ao
+  Encarregado (seção 7), com entrega pelo mesmo canal
 - **Eliminação** — a exclusão da conta elimina os dados **imediatamente**,
   em uma única transação
 - **Informação** sobre compartilhamentos
@@ -88,7 +88,7 @@ A qualquer momento você pode solicitar:
 
 ## 6. Como exercer seus direitos
 
-- **No app**: Configurações → Exportar dados / Excluir conta
+- **No app**: Configurações → Excluir conta
 - **Pelo painel** (administradores): exportação por tenant
 - **Pelo DPO**: canal da seção 7
 
@@ -96,7 +96,8 @@ A qualquer momento você pode solicitar:
 
 **Rafael Zendron, Encarregado de Proteção de Dados — AGENVA**
 (art. 41, § 2º, da LGPD).
-Canal: WhatsApp **(55) 98 9209-3812** (monitorado).
+Canal: WhatsApp **(13) 99787-0601** e e-mail
+**atendimento@agenva.app.br** (monitorados).
 
 ## 8. Autoridade Nacional (ANPD)
 
@@ -113,10 +114,10 @@ para atender (excluir cliente apaga o registro do banco).
 ## 10. Incidentes de segurança (art. 48)
 
 Em caso de incidente que possa causar risco relevante a você,
-comunicaremos a **ANPD em até 72 horas** e os titulares afetados.
-Medidas de proteção em vigor: TLS em trânsito, controle de acesso por
+comunicaremos a **ANPD e os titulares afetados em prazo razoável**
+(art. 48 da LGPD). Medidas de proteção em vigor: TLS em trânsito, controle de acesso por
 papel (RBAC de administradores), registro de auditoria append-only e
-backup diário.
+backup automatizado duas vezes ao dia, com retenção de 30 dias.
 
 ## 11. Menores de idade
 
@@ -125,6 +126,6 @@ responsáveis (art. 14 da LGPD).
 
 ## 12. Contato e alterações
 
-Dúvidas sobre esta política: WhatsApp **(55) 98 9209-3812**.
+Dúvidas sobre esta política: WhatsApp **(13) 99787-0601** ou e-mail **atendimento@agenva.app.br**.
 Esta política pode ser atualizada; a data no topo indica a versão
 vigente, e mudanças relevantes serão comunicadas no app.

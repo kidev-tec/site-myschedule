@@ -80,6 +80,8 @@ describe('AC-1/AC-2 — hero e cards (RF-P2/P3)', () => {
       'components/FaqSection.vue',
       'components/DownloadCta.vue',
       'pages/index.vue',
+      'content/legal/privacidade.md',
+      'content/legal/termos.md',
     ]
     for (const f of surfaces) {
       const src = read(f)
