@@ -35,6 +35,10 @@ onMounted(async () => {
         {{ site.pricing.heading }}
       </h2>
 
+      <p class="mt-3 text-sm font-semibold text-agenva-navy/70">
+        {{ site.pricing.trial }}
+      </p>
+
       <p
         v-if="plans?.promotion"
         class="mt-4 inline-block rounded-full bg-agenva-blue px-4 py-1.5 text-xs font-bold text-white sm:text-sm"

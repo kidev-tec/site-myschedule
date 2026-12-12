@@ -35,7 +35,7 @@ export const site = {
       'AGENVA é multi-segmento: organize os atendimentos do seu negócio em um só lugar — agenda, clientes, WhatsApp, Google Calendar e cobrança mensal simples. Da barbearia à veterinária, da clínica ao pet shop.',
     primaryCta: 'Baixar o app',
     secondaryCta: 'Falar no WhatsApp',
-    proof: 'Planos mensal e anual.',
+    proof: 'Teste grátis por 7 dias. Planos mensal e anual.',
   },
 
   steps: [
@@ -145,6 +145,7 @@ export const site = {
     heading: 'Planos e preços',
     loading: 'Planos mensal e anual. Carregando preços…',
     unavailable: 'Planos mensal e anual. Veja os preços atuais em Minha assinatura.',
+    trial: 'Teste grátis por 7 dias.',
     cta: 'Assinar agora',
   },
 

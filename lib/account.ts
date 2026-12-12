@@ -26,6 +26,8 @@ export type Subscription = {
   canceled: boolean;
   can_pay: boolean;
   can_cancel: boolean;
+  /** SPEC-retenção §5: URL única da assinatura (a API manda; o site não hardcoda). */
+  subscription_url?: string | null;
   payments: {
     id: string;
     plan: "monthly" | "annual";
@@ -56,6 +58,19 @@ export function brDay(iso: string | null | undefined): string | null {
 
 export const planName = (plan: string | null) =>
   plan === "annual" ? "Plano anual" : plan === "monthly" ? "Plano mensal" : "Assinatura";
+
+/** GET /v1/me (SPEC-retenção §5 — campos que o site usa). */
+export type Me = {
+  retention_opt_in: boolean;
+};
+
+/**
+ * Banner de conta (SPEC-retenção RF-R7): aparece quando a assinatura não é
+ * ativa simples — degustação, incompleta, atrasada ou cancelada.
+ */
+export function engagementVisible(d: Subscription): boolean {
+  return d.status !== "active" || d.overdue || d.canceled;
+}
 
 /** Situação em uma frase, sem termo técnico (igual ao app antes). */
 export function situation(d: Subscription): string {

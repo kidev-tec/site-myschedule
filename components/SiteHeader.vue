@@ -6,6 +6,7 @@ const navOpen = ref(false)
 
 <template>
   <header class="sticky top-0 z-50 border-b border-agenva-navy/10 bg-white/95 backdrop-blur">
+    <AccountEngagementBanner />
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
       <NuxtLink
         to="/"
