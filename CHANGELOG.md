@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.7.0] — 2026-12-04
+## [Não publicado] — staging (versão definida na promoção)
 
 ### Painel: dashboard de KPIs de negócio (/admin)
 - **/admin** vira o dashboard: MRR, MRR em risco/inadimplência, churn 30d, ativos vs trial/piloto/incompletos, LTV estimado, funil (30d/acumulado), coortes de retenção, uso por tenant com risco de churn, KPIs de chamados, rankings de planos e super users.
@@ -8,6 +8,23 @@
 - Lista de estabelecimentos muda para **/admin/tenants**; menu: "Visão geral" + "Estabelecimentos".
 - Consome `GET /v1/admin/metrics` da API (PR kidev-tec/api-myschedule#109 — merge em conjunto).
 - SPEC-metrics-dashboard v1.0.0 FROZEN; revisão independente + re-review aprovadas; 150 testes, typecheck e lint 0, CI verde.
+
+## [0.7.1] — 2026-12-08
+
+### Páginas legais — migração do WhatsApp (pendência R1 do PR #49)
+- **Número novo nas páginas legais**: (13) 99787-0601 nas 6 ocorrências de privacidade/termos (canal do DPO, suporte e dúvidas) — fecha o risco LGPD art. 41 de canal publicado inoperante.
+- **E-mail de dúvidas**: atendimento@agenva.app.br como canal alternativo na política de privacidade.
+- **Vigência atualizada**: 08/12/2026 nos dois documentos legais (gates de data seguem junto).
+- **Gates reforçados**: RF-S4 (static-output) ancora o número novo; superfícies das páginas legais entram no teste anti-número-antigo (positioning AC-3/AC-5).
+
+## [0.7.0] — 2026-12-08
+
+### Reposicionamento comercial — fase 1 (beleza, estética e bem-estar)
+- **Hero novo**: o site apresenta o AGENVA para quem trabalha com beleza, estética e bem-estar (SPEC-site-posicionamento v1.0.0).
+- **Carrossel de públicos**: 5 cards — autônomos e MEIs da beleza, salões de beleza, barbearias, estética e bem-estar.
+- **WhatsApp unificado**: (13) 99787-0601 em todas as superfícies (hero, rodapé e JSON-LD); o número antigo saiu do site.
+- **E-mail de atendimento**: atendimento@agenva.app.br no rodapé.
+- **SEO renovado**: metas e dados estruturados alinhados ao novo posicionamento.
 
 ## [0.6.3] — 2026-12-07
 

@@ -19,6 +19,32 @@ const showSuspendModal = ref(false);
 const reason = ref("");
 const confirming = ref(false);
 const actionError = ref<string | null>(null);
+const exporting = ref(false);
+
+/** Export LGPD (art. 18 II): baixa o JSON completo do tenant. */
+async function exportData() {
+  exporting.value = true;
+  actionError.value = null;
+  try {
+    const data = await api.get<Record<string, unknown>>(
+      `/v1/admin/tenants/${id}/export`,
+    );
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `agenva-dados-${detail.value?.slug ?? id}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    actionError.value =
+      e instanceof ApiError ? e.message : "Falha ao exportar dados.";
+  } finally {
+    exporting.value = false;
+  }
+}
 
 async function load() {
   loading.value = true;
@@ -184,6 +210,32 @@ const money = (cents?: number) =>
 
       <div class="actions">
         <button
+          type="button"
+          :disabled="exporting"
+          @click="exportData"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line
+              x1="12"
+              y1="15"
+              x2="12"
+              y2="3"
+            />
+          </svg>
+          {{ exporting ? "Exportando…" : "Exportar dados (LGPD)" }}
+        </button>
+        <button
           v-if="!detail.suspended_at"
           type="button"
           class="danger"
@@ -264,6 +316,8 @@ table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
 th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #eee; font-size: .85rem; }
 .actions { margin-top: 1.5rem; display: grid; gap: .5rem; }
 button { padding: .55rem 1rem; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+.actions button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; }
+.actions .icon { width: 15px; height: 15px; }
 button.danger { background: #b00020; border-color: #b00020; color: #fff; }
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: grid; place-items: center; }
 .modal-box { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; max-width: 440px; width: 92%; }

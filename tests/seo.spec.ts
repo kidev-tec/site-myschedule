@@ -40,8 +40,8 @@ describe('SEO — seção de segmentos', () => {
   it('section#segmentos pré-renderizada com heading e todos os títulos', () => {
     const html = readOut('index.html')
     expect(html).toContain('id="segmentos"')
-    expect(html).toContain('Um app, todos os segmentos')
-    for (const t of ['Barbearia', 'Veterinária', 'Mecânica', 'Odontologia']) {
+    expect(html).toContain('Para quem é o AGENVA?')
+    for (const t of ['Autônomos e MEIs da beleza', 'Salões de beleza', 'Barbearias', 'Estética', 'Bem-estar']) {
       expect(html, `segmento ausente no HTML: ${t}`).toContain(t)
     }
   })
@@ -49,6 +49,12 @@ describe('SEO — seção de segmentos', () => {
   it('imagens do carrossel têm alt descritivo', () => {
     const html = readOut('index.html')
     // SSR renderiza o slide inicial com alt = título do segmento
-    expect(html).toMatch(/alt="Estética &amp; Beleza"|alt="Estética & Beleza"/)
+    expect(html).toMatch(/alt="Autônomos e MEIs da beleza"/)
+  })
+
+  it('JSON-LD Organization com telefone novo (sem número antigo)', () => {
+    const html = readOut('index.html')
+    expect(html).toContain('+55-13-99787-0601')
+    expect(html).not.toContain('+55-98-9209-3812')
   })
 })
