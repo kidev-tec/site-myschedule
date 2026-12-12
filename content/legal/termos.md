@@ -1,6 +1,6 @@
 **Termos de Uso — AGENVA**
 
-*Última atualização: 08/12/2026*
+*Última atualização: 09/12/2026*
 
 ## 1. O que é o app
 
@@ -107,7 +107,8 @@ Asaas segue os termos do próprio Asaas.
 Encontrou uma falha de segurança? Reporte pelo WhatsApp do DPO
 ((13) 99787-0601) — canal **diferenciado do suporte técnico**, com
 resposta em até **72 horas**. Não divulgue a falha publicamente antes
-da correção.
+da correção. O e-mail do Encarregado consta na seção 7 da Política de
+Privacidade.
 
 ## 11. Alterações destes termos
 
@@ -118,4 +119,5 @@ no app. O uso contínuo após a mudança implica aceite.
 
 - Suporte e dúvidas de uso: WhatsApp **(13) 99787-0601**
 - Encarregado de Proteção de Dados (DPO): WhatsApp **(13) 99787-0601**
-  (canal monitorado, com resposta diferenciada)
+  (canal monitorado, com resposta diferenciada; e-mail na seção 7 da
+  Política de Privacidade)

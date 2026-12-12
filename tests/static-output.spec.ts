@@ -70,7 +70,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
 
   it('privacidade: conteúdo RF-S4 (DPO, ANPD, Marco Civil, art.48, transferência)', () => {
     const html = readOut('privacidade/index.html')
-    expect(html).toContain('08/12/2026')
+    expect(html).toContain('09/12/2026')
     expect(html).toContain('LGPD (Lei 13.709/2018)')
     // DPO nomeado (art. 41 §2º)
     expect(html).toContain('Rafael Zendron, Encarregado de Proteção de Dados')
@@ -79,15 +79,16 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
     // Marco Civil art. 15 — logs ≥ 6 meses
     expect(html).toContain('seis meses')
     expect(html).toContain('Lei 12.965/2014')
-    // Incidentes art. 48 — 72h
-    expect(html).toContain('72 horas')
+    // Incidentes art. 48 — prazo razoável (LEG-01: sem promessa de 72h ANPD)
+    expect(html).toContain('prazo razoável')
     // Transferência internacional arts. 33-36 — tabela por prestador
     expect(html).toContain('transferência internacional')
-    for (const p of ['Firebase/Google', 'Supabase', 'Vercel', 'Resend', 'Asaas']) {
+    for (const p of ['Firebase/Google', 'Supabase', 'Hostinger', 'Resend', 'Asaas']) {
       expect(html).toContain(p)
     }
     expect(html).toContain('<table>')
     expect(html).toContain('13) 99787-0601')
+    expect(html).toContain('atendimento@agenva.app.br')
     // Direitos art. 18 completos
     expect(html).toContain('Anonimização')
     expect(html).toContain('formato JSON')
@@ -95,7 +96,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
     expect(html).toContain('Revogação')
   })
 
-  it('privacidade: correções factuais — sem "Google Cloud (Supabase)" nem exclusão "30 dias"', () => {
+  it('privacidade: LEG-01 — provedor/DPO/prazos factuais', () => {
     const html = readOut('privacidade/index.html')
     expect(html).not.toContain('Google Cloud (Supabase)')
     // eliminação imediata na exclusão de conta (não "em até 30 dias")
@@ -103,6 +104,13 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
     // mapa de dados sem CPF (coluna dropada — RF-S1)
     expect(html).not.toContain('CPF (opcional)')
     expect(html).not.toMatch(/campo CPF|CPF do seu cliente/)
+    // LEG-01: hosting real do site = Hostinger/hcdn (D10a) — Vercel fora
+    expect(html).not.toContain('Vercel')
+    // LEG-01: número morto jamais publicado
+    expect(html).not.toContain('98 9209-3812')
+    // LEG-01: backups conforme execução real (2×/dia, 30 dias)
+    expect(html).toContain('duas vezes ao dia')
+    expect(html).toContain('retenção de 30 dias')
   })
 
   it('termos: 12 seções (h2) + TOC com as mesmas âncoras', () => {
@@ -116,7 +124,7 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
   it('termos: conteúdo RF-S5 (exclusão, CDC art.51, vulnerabilidades, §7 sem trial)', () => {
     const html = readOut('termos/index.html')
     expect(html).toContain('Termos de Uso')
-    expect(html).toContain('08/12/2026')
+    expect(html).toContain('09/12/2026')
     expect(html).toContain('pessoal e intransferível')
     expect(html).toContain('99% de disponibilidade')
     // Seção Exclusão de Conta — quinze dias úteis (G-T1 proíbe "15 dias" literal)
@@ -131,6 +139,8 @@ describe('AC2 — páginas LGPD (SPEC-seguranca-lgpd v1.0.0)', () => {
     // §7: preço + modo leitura (SPEC-pricing — sem trial)
     expect(html).toContain('R$ 29,90/mês')
     expect(html).toContain('modo leitura')
+    // LEG-01: número morto jamais publicado (e-mail do DPO apontado sem URL — gate 62b7c2b no .md)
+    expect(html).not.toContain('98 9209-3812')
   })
 })
 
