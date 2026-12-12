@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.1] — 2026-12-08
+
+### Páginas legais — migração do WhatsApp (pendência R1 do PR #49)
+- **Número novo nas páginas legais**: (13) 99787-0601 nas 6 ocorrências de privacidade/termos (canal do DPO, suporte e dúvidas) — fecha o risco LGPD art. 41 de canal publicado inoperante.
+- **E-mail de dúvidas**: atendimento@agenva.app.br como canal alternativo na política de privacidade.
+- **Vigência atualizada**: 08/12/2026 nos dois documentos legais (gates de data seguem junto).
+- **Gates reforçados**: RF-S4 (static-output) ancora o número novo; superfícies das páginas legais entram no teste anti-número-antigo (positioning AC-3/AC-5).
+
 ## [0.7.0] — 2026-12-08
 
 ### Reposicionamento comercial — fase 1 (beleza, estética e bem-estar)
