@@ -16,8 +16,9 @@ describe("admin owner name (front)", () => {
     expect(src).toContain("owner_name: string | null");
   });
 
-  it("lista /admin: coluna Owner renderiza owner_name com fallback", () => {
-    const src = read("pages/admin/index.vue");
+  it("lista /admin/tenants: coluna Owner renderiza owner_name com fallback", () => {
+    // SPEC-metrics ADR-M7: a lista mudou de /admin para /admin/tenants
+    const src = read("pages/admin/tenants/index.vue");
     expect(src).toMatch(/owner_name/);
     expect(src).toMatch(/t\.owner_name/);
   });
