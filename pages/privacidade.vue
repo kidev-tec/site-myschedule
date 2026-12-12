@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { site, siteUrl } from '~/data/site'
 import privacyMd from '~/content/legal/privacidade.md?raw'
-import { extractLegalHeader, renderLegalMarkdown } from '~/utils/legalMarkdown'
+import { extractLegalHeader, extractToc, renderLegalMarkdown } from '~/utils/legalMarkdown'
 
 useHead({
   title: 'Política de Privacidade — AGENVA',
@@ -16,6 +16,7 @@ useHead({
 })
 
 const header = extractLegalHeader(privacyMd)
+const toc = extractToc(header.body)
 const bodyHtml = renderLegalMarkdown(header.body)
 </script>
 
@@ -34,6 +35,7 @@ const bodyHtml = renderLegalMarkdown(header.body)
         <p class="legal-source">
           Documento oficial do aplicativo AGENVA (versão de {{ site.legal.lastUpdated }}).
         </p>
+        <LegalToc :sections="toc" />
         <!-- Seguro por construção: todo texto é escapado em utils/legalMarkdown.ts -->
         <div v-html="bodyHtml" />
       </article>

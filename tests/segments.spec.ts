@@ -1,6 +1,8 @@
 /**
  * Unit — dados e lógica do carrossel de segmentos.
- * Fonte canônica dos segmentos: lib/core/segment/segment_preset.dart (app Flutter).
+ * SPEC-site-posicionamento v1.0.0: a comunicação pública é fase 1 (beleza,
+ * estética e bem-estar); a capacidade multi-segmento do app (presets do
+ * onboarding no segment_preset.dart) permanece intacta — copy ≠ capability.
  */
 import { readFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -10,22 +12,15 @@ import { site } from '../data/site'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
-describe('site.segments (carrossel multi-segmento)', () => {
-  it('contém os 8 segmentos reais do app + genérico', () => {
-    const titles = site.segments.map((s) => s.title)
-    for (const expected of [
-      'Estética & Beleza',
-      'Barbearia',
-      'Odontologia',
-      'Medicina',
-      'Estética Automotiva',
-      'Banho e Tosa',
-      'Veterinária',
-      'Mecânica',
-    ]) {
-      expect(titles, `segmento faltando: ${expected}`).toContain(expected)
-    }
-    expect(titles.length).toBeGreaterThanOrEqual(9)
+describe('site.segments (carrossel fase 1)', () => {
+  it('contém exatamente os 5 públicos da fase comercial 1', () => {
+    expect(site.segments.map((s) => s.title)).toEqual([
+      'Autônomos e MEIs da beleza',
+      'Salões de beleza',
+      'Barbearias',
+      'Estética',
+      'Bem-estar',
+    ])
   })
 
   it('cada segmento tem título, descrição e imagem não vazios', () => {
@@ -41,24 +36,26 @@ describe('site.segments (carrossel multi-segmento)', () => {
     expect(new Set(titles).size).toBe(titles.length)
   })
 
-  it('hero posiciona o app como multi-segmento', () => {
-    expect(site.hero.subtitle).toContain('multi-segmento')
+  it('hero posiciona o app para beleza, estética e bem-estar', () => {
+    expect(site.hero.eyebrow).toContain('BEM-ESTAR')
+    expect(site.hero.subtitle).toContain('salões de beleza')
+    expect(site.hero.subtitle).not.toContain('multi-segmento')
   })
 })
 
-describe('segment_preset.dart ↔ site.ts paridade', () => {
-  it('todos os segmentos do preset do app aparecem no site', () => {
-    const dart = readFileSync(
-      resolve(root, 'tests/fixtures/segment_preset.dart'),
-      'utf8',
-    )
-    // Extrai labels do array de segmentos (label: 'X' dentro do preset, ignora default 'AGENVA')
-    const labels = [...dart.matchAll(/^\s{6}label:\s*'([^']+)',/gm)].map((m) => m[1]!).filter((l) => l !== 'AGENVA')
-    const titles = site.segments.map((s) => s.title)
-    for (const label of labels) {
-      const norm = (t: string) => t.toLowerCase().replace(/&|e\s/g, '').replace(/\s+/g, ' ').trim()
-      const found = titles.some((t) => norm(t) === norm(label) || t.toLowerCase().includes(label.toLowerCase()))
-      expect(found, `segmento do app ausente no site: ${label}`).toBe(true)
+describe('capability ↔ copy (regressão da paridade antiga)', () => {
+  it('presets multi-segmento do app permanecem intactos no fixture', () => {
+    const dart = readFileSync(resolve(root, 'tests/fixtures/segment_preset.dart'), 'utf8')
+    // O app continua multi-segmento: presets preservados.
+    for (const label of ['Barbearia', 'Odontologia', 'Veterinária', 'Mecânica']) {
+      expect(dart, `preset removido do app: ${label}`).toContain(label)
+    }
+  })
+
+  it('site público NÃO lista segmentos futuros (copy fase 1)', () => {
+    const json = JSON.stringify(site.segments)
+    for (const futuro of ['Veterinária', 'Odontologia', 'Mecânica', 'Banho e Tosa']) {
+      expect(json, `segmento futuro vazou para o site: ${futuro}`).not.toContain(futuro)
     }
   })
 })

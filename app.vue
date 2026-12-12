@@ -10,7 +10,7 @@ const schema = [
     logo: `${siteUrl}/og-image.png`,
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+55-98-9209-3812',
+      telephone: site.contact.telephone,
       contactType: 'customer support',
       availableLanguage: ['pt-BR'],
     },

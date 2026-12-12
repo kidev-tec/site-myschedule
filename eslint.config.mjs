@@ -28,6 +28,10 @@ export default tseslint.config(
             useRoute: 'readonly',
             URLSearchParams: 'readonly',
             window: 'readonly',
+            // RF-S3-UI: download do export LGPD (página client-only)
+            document: 'readonly',
+            URL: 'readonly',
+            Blob: 'readonly',
           },
     },
   },

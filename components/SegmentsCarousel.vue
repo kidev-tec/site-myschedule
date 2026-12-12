@@ -30,11 +30,11 @@ onBeforeUnmount(() => {
         id="segmentos-title"
         class="text-center text-2xl font-extrabold md:text-3xl"
       >
-        Um app, todos os segmentos
+        Para quem é o AGENVA?
       </h2>
       <p class="mx-auto mt-3 max-w-2xl text-center text-white/70">
-        Escolha o seu no onboarding e receba serviços, duração e preços já sugeridos —
-        customize por cima. Da beleza à mecânica.
+        Organize seus atendimentos, clientes e horários com uma agenda que acompanha
+        a rotina do seu negócio.
       </p>
 
       <div
