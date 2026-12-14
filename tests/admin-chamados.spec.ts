@@ -85,3 +85,56 @@ describe("admin-chamados front (AC-6)", () => {
 		);
 	});
 });
+
+/**
+ * Rework paridade MVP2 (reviewer t_04571ce2, FE-01..FE-04) — Regra 6/AC-6.
+ */
+describe("admin-chamados paridade MVP2 (Regra 6)", () => {
+	const src = () => read("pages/admin/chamados.vue");
+
+	it("FE-01: colunas da tabela = SPEC RF-03 (nº, estabelecimento, assunto, status, última mensagem, aberto em)", () => {
+		const s = src();
+		expect(s).toContain("<th>Protocolo</th>");
+		expect(s).toContain("<th>Estabelecimento</th>");
+		expect(s).toContain("<th>Assunto</th>");
+		expect(s).toContain("<th>Status</th>");
+		expect(s).toContain("<th>Última mensagem</th>");
+		expect(s).toContain("<th>Aberto em</th>");
+		expect(s).not.toContain("<th>Atualizado</th>");
+	});
+
+	it("FE-01: prévia truncada da última mensagem + tipo last_message", () => {
+		const s = src();
+		expect(s).toContain("preview(");
+		expect(s).toContain("last_message");
+		expect(read("lib/types-admin.ts")).toMatch(
+			/last_message:\s*string \| null/,
+		);
+	});
+
+	it("FE-02: skeleton shimmer igual ao users.vue", () => {
+		const s = src();
+		expect(s).toContain('class="skeleton"');
+		expect(s).toContain('class="sk-row"');
+		expect(s).toContain("aria-busy=\"true\"");
+		expect(s).toContain("@keyframes shimmer");
+		expect(s).not.toContain("Carregando…");
+	});
+
+	it("FE-03: mobile <768px vira cards (mesmo padrão users.vue)", () => {
+		const s = src();
+		expect(s).toContain("@media (max-width: 767px)");
+		expect(s).toContain(".list thead");
+		expect(s).toContain("display: none");
+		expect(s).toContain("data-label=");
+	});
+
+	it("FE-04: load() da lista com guarda de corrida (seq incremental)", () => {
+		const s = src();
+		expect(s).toContain("loadSeq");
+		expect(s).toContain("if (seq !== loadSeq) return;");
+		// escrita de data.value só ocorre com guarda
+		const writes = s.match(/data\.value = (?!null)/g) ?? [];
+		expect(writes).toHaveLength(1);
+	});
+});

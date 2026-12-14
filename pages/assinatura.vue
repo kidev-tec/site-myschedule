@@ -175,6 +175,10 @@ const cancelText = computed(() => {
       <template v-else>
         <p class="mt-2 text-center text-sm text-agenva-navy/70">
           {{ customer.email }} ·
+          <NuxtLink
+            to="/conta/chamados"
+            class="font-semibold text-agenva-blue underline"
+          >Meus chamados</NuxtLink> ·
           <button
             type="button"
             class="font-semibold text-agenva-blue underline"
