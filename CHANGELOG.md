@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2] — 2026-12-15
+
+### Home: animação no banner
+- **"A agenda que conecta"**: animação suave no fundo do hero — grade de pontos discreta (a agenda), clientes e profissionais flutuando devagar; a cada 2–3s um cliente se conecta a um profissional por uma curva com luz e um horário da grade é reservado (✓) — #62.
+- Baixa opacidade e centro mascarado para não competir com título e botões; máx. 3 conexões simultâneas e menos pontos no mobile.
+- Pausa fora da tela e com a aba oculta; quadro estático com `prefers-reduced-motion`; canvas `aria-hidden` montado só no cliente (`<ClientOnly>`).
+
 ## [0.8.1] — 2026-12-15
 
 ### Home: segmentos e rodapé
