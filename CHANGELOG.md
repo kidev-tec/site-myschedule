@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.1] — 2026-12-15
+
+### Home: segmentos e rodapé
+- **Fotos reais nos 5 cards** de "Para quem é o AGENVA?" (manicure, cabeleireira, barbeiro, limpeza de pele e massagem), no lugar das ilustrações; fotos Pexels de licença livre, WebP 1200px com 20–45 KB cada.
+- **Carrossel novo**: slides deslizam; bolinhas dão lugar a setas laterais; arrastar com o dedo (ou mouse) troca o slide; autoplay pausa no hover e respeita `prefers-reduced-motion` — #58.
+- **Rodapé**: e-mail de contato na linha de baixo do WhatsApp.
+- E2E do carrossel atualizado: 5 slides, setas com loop e arrastar.
+
 ## [0.8.0] — 2026-12-14
 
 ### Chamados
