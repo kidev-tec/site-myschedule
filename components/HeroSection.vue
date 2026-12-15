@@ -7,9 +7,12 @@ const hasTestFlight = computed(() => site.downloads.testflightUrl.startsWith('ht
 <template>
   <section
     id="hero"
-    class="bg-gradient-to-b from-agenva-cloud to-white"
+    class="relative overflow-hidden bg-gradient-to-b from-agenva-cloud to-white"
   >
-    <div class="mx-auto max-w-6xl px-4 pb-14 pt-12 text-center md:pb-20 md:pt-20">
+    <ClientOnly>
+      <HeroConnections />
+    </ClientOnly>
+    <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-12 text-center md:pb-20 md:pt-20">
       <p class="mb-4 text-sm font-bold uppercase tracking-wide text-agenva-blue">
         {{ site.hero.eyebrow }}
       </p>
