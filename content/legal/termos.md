@@ -5,7 +5,7 @@
 ## 1. O que é o app
 
 O AGENVA é uma ferramenta para profissionais autônomos
-(cabeleireiros, barbeiros, dentistas, veterinários e outros) gerenciarem
+(cabeleireiros, barbeiros, esteticistas e profissionais de bem-estar) gerenciarem
 sua agenda de atendimentos e receberem agendamentos de clientes por um
 link público.
 
