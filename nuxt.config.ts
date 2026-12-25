@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { site, siteUrl } from './data/site'
+import { securityHeaders } from './lib/security-headers'
 
 // RF-S1 / ADR-S01 — SSG puro:
 //  - sem `server/`, sem fetch remoto no build
@@ -29,6 +30,7 @@ export default defineNuxtConfig({
 
   // a Apple pede JSON e o arquivo não tem extensão
   routeRules: {
+    '/**': { headers: securityHeaders },
     '/.well-known/apple-app-site-association': {
       headers: { 'content-type': 'application/json' },
     },

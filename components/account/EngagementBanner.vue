@@ -56,6 +56,12 @@ onMounted(async () => {
       >
         Minha assinatura
       </NuxtLink>
+      <NuxtLink
+        to="/conta/chamados"
+        class="text-agenva-navy underline"
+      >
+        Precisa de ajuda? Fale com a gente
+      </NuxtLink>
     </div>
   </div>
 </template>

@@ -102,6 +102,22 @@ describe('EngagementBanner — comportamento montado (AC9)', () => {
     expect(getMock).toHaveBeenCalledWith('/v1/billing/subscription')
   })
 
+  it('banner visível → link de ajuda para /conta/chamados (AC-S6)', async () => {
+    getMock.mockResolvedValue({ ...base, status: 'pilot' })
+    const w = mountBanner()
+    await flushPromises()
+    const help = w.find('[data-testid="engagement-banner"] a[href="/conta/chamados"]')
+    expect(help.exists()).toBe(true)
+    expect(help.text()).toBe('Precisa de ajuda? Fale com a gente')
+  })
+
+  it('banner oculto → sem link de ajuda', async () => {
+    getMock.mockResolvedValue(base)
+    const w = mountBanner()
+    await flushPromises()
+    expect(w.find('a[href="/conta/chamados"]').exists()).toBe(false)
+  })
+
   it('logado active → sem banner', async () => {
     getMock.mockResolvedValue(base)
     const w = mountBanner()
