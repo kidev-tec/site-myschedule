@@ -28,9 +28,9 @@ describe('security headers (Hostinger/Nitro)', () => {
   })
 
   it("routeRules '/**' aplica os headers; AASA mantém application/json", () => {
-    const rr = (config as { routeRules?: Record<string, Record<string, string>> }).routeRules ?? {}
-    expect(rr['/**'].headers).toEqual(securityHeaders)
-    expect(rr['/.well-known/apple-app-site-association'].headers['content-type']).toBe('application/json')
+    const rr = (config as { routeRules?: Record<string, { headers?: Record<string, string> }> }).routeRules
+    expect(rr?.['/**']?.headers).toEqual(securityHeaders)
+    expect(rr?.['/.well-known/apple-app-site-association']?.headers?.['content-type']).toBe('application/json')
   })
 
   it('vercel.json removido (letra morta na Hostinger)', () => {
