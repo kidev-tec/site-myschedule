@@ -237,23 +237,7 @@ describe('Gates ADR-S05 + ADR-R9 — trial público de 7 dias (SPEC-retenção v
   })
 })
 
-describe('RF-S9-site — security headers (vercel.json)', () => {
-  it('vercel.json existe e aplica os 5 headers em todas as rotas', () => {
-    const cfg = JSON.parse(readFileSync(resolve(root, 'vercel.json'), 'utf8'))
-    const all = cfg.headers.find((h: { source: string }) => h.source === '/(.*)')
-    expect(all).toBeDefined()
-    const headers: Record<string, string> = {}
-    for (const h of all.headers) headers[h.key] = h.value
-    expect(headers['X-Content-Type-Options']).toBe('nosniff')
-    expect(headers['X-Frame-Options']).toBe('DENY')
-    expect(headers['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
-    expect(headers['Strict-Transport-Security']).toBe('max-age=15552000')
-    // CSP Report-Only (Nuxt usa inline styles — não enforce)
-    expect(headers['Content-Security-Policy-Report-Only']).toBe(
-      "default-src 'self'; style-src 'self' 'unsafe-inline'; report-uri /csp-report",
-    )
-  })
-})
+// RF-S9-site (headers): ver tests/security-headers.spec.ts (routeRules, ADDENDUM D1)
 
 describe('Conteúdo comercial (gates)', () => {
   it('G-S2 mantido: sem checkout no site', () => {
