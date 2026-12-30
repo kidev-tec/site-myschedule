@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.3] — 2026-12-30
+
+### Área do cliente
+- **Link de ajuda no banner**: "Precisa de ajuda? Fale com a gente" leva a `/conta/chamados`; só aparece quando o banner está visível — #67.
+
+### Segurança
+- **Headers de segurança** aplicados em todas as rotas via `routeRules` do Nuxt (fonte única em `lib/security-headers.ts`); CSP apenas em modo Report-Only — #67.
+- `vercel.json` removido: o deploy é na Hostinger e o arquivo não tinha efeito — #67.
+
+### Governança
+- CODEOWNERS, Dependabot, gitleaks, `.editorconfig` e `AGENTS.md` — #66.
+
 ## [0.8.2] — 2026-12-15
 
 ### Home: animação no banner
