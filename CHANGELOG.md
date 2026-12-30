@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.4] — 2026-12-30
+
+### Dependências
+- Vue 3.5.48 (#74), Pinia 4.1.1 (#75) e Nuxt 4.7.1 (#78).
+- **vue-router 5.4.0 → 5.7.7** (#77): sai o pin da 0.2.0 (bug da 5.5.2 no prerender); as 10 páginas geradas com as duas versões têm o mesmo texto e os mesmos links.
+
+### CI e governança
+- Actions do CI: `pnpm/action-setup` v6 (#70), `actions/checkout` v7 (#71) e `actions/setup-node` v7 (#72).
+- Dependabot abre PRs contra a `staging` (#79) e ignora o TypeScript 7 enquanto o `typescript-eslint` não o suporta (#81).
+
 ## [0.8.3] — 2026-12-30
 
 ### Área do cliente
