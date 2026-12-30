@@ -11,6 +11,10 @@ updates:
     groups:
       dev-deps:
         dependency-type: development
+    ignore:
+      # typescript-eslint ainda não suporta TS 7 (lint quebra); remover quando suportar
+      - dependency-name: typescript
+        versions: [">=7"]
   - package-ecosystem: github-actions
     directory: /
     target-branch: staging
